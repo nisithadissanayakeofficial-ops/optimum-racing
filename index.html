@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Optimum Racing | Automotive Society, University of Peradeniya</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo-optimum.jpg">
+  <meta name="description" content="Optimum Racing Club operates under the Automotive Society at the Faculty of Engineering, University of Peradeniya, preparing an electric Concept Class entry for FSUK 2027 at Silverstone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Optimum Racing home">
+        <span class="brand-logo-frame">
+          <img src="assets/images/logo-optimum.jpg" alt="Optimum Racing emblem" width="36" height="34">
+        </span>
+        <span class="brand-wordmark">Optimum Racing</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#club">Club</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#activities">Activities</a>
+        <a href="#guidelines">Guidelines</a>
+        <a href="#paddock">Paddock</a>
+        <a href="#merch">Merch</a>
+        <a href="#join">Join</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-trigger" id="open-bag-btn" aria-label="Open pre-order kit bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M6 8h12l1 12H5L6 8Z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span>Bag</span>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">
+          <span class="menu-line"></span>
+          <span class="menu-line"></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container mobile-nav-links">
+        <a href="#club">Club</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#activities">Activities</a>
+        <a href="#guidelines">Guidelines</a>
+        <a href="#paddock">Paddock</a>
+        <a href="#merch">Merch</a>
+        <a href="#join">Join</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="hero-media">
+        <img
+          src="assets/images/hero-car.jpg"
+          alt="Formula Student electric race prototype parked on wet dark tarmac with misty tropical ridges at twilight"
+          width="1600"
+          height="900"
+          fetchpriority="high"
+        >
+        <div class="hero-clearing" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-inner">
+          <h1 class="hero-title" id="hero-heading">Engineering speed from Peradeniya</h1>
+          <p class="hero-copy">The Formula Student racing club of the Automotive Society, University of Peradeniya. Engineering our electric Concept Class entry for FSUK 2027 at Silverstone.</p>
+          <a href="#club" class="btn-primary">Explore FSUK 2027</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="club" aria-labelledby="club-heading">
+      <div class="container">
+        <div class="editorial-split">
+          <div class="editorial-lead">
+            <h2 class="section-heading" id="club-heading">Inside our 64-member Peradeniya racing club</h2>
+            <p class="prose">Optimum Racing operates under the Automotive Society at the Faculty of Engineering, University of Peradeniya. Following our 2024 Formula Bharat Pi-EV powertrain foundation, 64 active undergraduates across 12 departments are engineering our electric Concept Class entry for IMechE Formula Student UK 2027 at Silverstone.</p>
+            <p class="prose">New students from E/24 and E/25 batches start with zero prior race car build experience. Our two-track governance structure insulates engineering design from commercial operations while capping weekly workloads at 5 to 8 hours with zero mandatory work during Faculty exams.</p>
+
+            <div class="affiliation-strip" aria-label="Official club affiliations">
+              <div class="affiliation-logo-dark">
+                <img src="assets/images/logo-optimum.jpg" alt="Optimum Racing Club logo" width="44" height="41">
+              </div>
+              <div class="affiliation-logo-light">
+                <img src="assets/images/logo-automotive-society.jpg" alt="Automotive Society, University of Peradeniya logo" width="71" height="44">
+              </div>
+              <div class="affiliation-logo-light">
+                <img src="assets/images/logo-fs.jpg" alt="Formula Student wordmark" width="86" height="44">
+              </div>
+            </div>
+          </div>
+
+          <div class="onboarding-list" aria-label="Governance highlights">
+            <div class="onboarding-row">
+              <h3 class="row-title">Track A technical directorate (46 members)</h3>
+              <p class="prose">Six engineering departments plus three cross-department AI research pairs own the 150-point Engineering Design and 40-point Lap Time Simulation deliverables.</p>
+            </div>
+            <div class="onboarding-row">
+              <h3 class="row-title">Track B operations, marketing, and finance (17 members)</h3>
+              <p class="prose">Marketing, Finance, Graphic Design, Social Media, and Web Development own the 270 static Cost and Business Plan points, corporate sponsorships, and campus events.</p>
+            </div>
+            <div class="onboarding-row">
+              <h3 class="row-title">Audited accountability and exam protection</h3>
+              <p class="prose">Senior Treasurer Dr. Indrani Kularathna audits every sponsorship tranche and event ledger within 7 working days while Faculty exam blackouts remain strictly protected.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="workbench" aria-label="Engineering divisions explorer">
+          <div class="workbench-header">
+            <h3 class="row-title">Inspect our FSUK 2027 technical and operations divisions</h3>
+            <p class="meta-text">Select a division tab or click directly on a highlighted zone of the vehicle schematic.</p>
+          </div>
+
+          <div class="segmented-tabs" role="tablist" aria-label="Club divisions" id="division-tabs"></div>
+
+          <div class="blueprint-grid">
+            <div class="blueprint-stage">
+              <svg id="car-blueprint" class="car-blueprint" viewBox="0 0 860 360" role="img" aria-label="Interactive Optimum Racing EV Concept blueprint">
+                <defs>
+                  <pattern id="bp-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(11,27,43,0.06)" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="860" height="360" fill="url(#bp-grid)"/>
+                <line x1="36" y1="180" x2="824" y2="180" stroke="rgba(11,27,43,0.16)" stroke-dasharray="6 6" stroke-width="1"/>
+
+                <g class="bp-zone" data-division="aero" tabindex="0" role="button" aria-label="Inspect Aerodynamics">
+                  <path d="M92 126 L160 112 L220 128 L220 232 L160 248 L92 234 Z" class="bp-shape"/>
+                  <rect x="696" y="106" width="72" height="148" rx="4" class="bp-shape"/>
+                  <text x="128" y="96" class="bp-label" text-anchor="middle">Front aero</text>
+                  <text x="732" y="92" class="bp-label" text-anchor="middle">Rear wing</text>
+                </g>
+
+                <g class="bp-zone" data-division="dynamics" tabindex="0" role="button" aria-label="Inspect Vehicle dynamics">
+                  <path d="M220 130 L560 122 L620 144 L620 216 L560 238 L220 230 Z" class="bp-shape"/>
+                  <rect x="190" y="54" width="96" height="44" rx="10" class="bp-tire"/>
+                  <rect x="190" y="262" width="96" height="44" rx="10" class="bp-tire"/>
+                  <path d="M238 98 L272 132 M238 98 L216 130 M238 262 L272 228 M238 262 L216 230" class="bp-arm"/>
+                  <text x="238" y="38" class="bp-label" text-anchor="middle">Suspension and chassis</text>
+                </g>
+
+                <g class="bp-zone" data-division="braking" tabindex="0" role="button" aria-label="Inspect Braking and transmission">
+                  <rect x="576" y="48" width="106" height="50" rx="10" class="bp-tire"/>
+                  <rect x="576" y="262" width="106" height="50" rx="10" class="bp-tire"/>
+                  <rect x="584" y="152" width="66" height="56" rx="6" class="bp-core"/>
+                  <line x1="629" y1="98" x2="629" y2="262" class="bp-axle"/>
+                  <text x="629" y="336" class="bp-label" text-anchor="middle">EMRAX RWD and brakes</text>
+                </g>
+
+                <g class="bp-zone" data-division="battery" tabindex="0" role="button" aria-label="Inspect Battery pack">
+                  <rect x="492" y="140" width="84" height="80" rx="6" class="bp-core"/>
+                  <text x="502" y="266" class="bp-label" text-anchor="middle">P45B TSAC</text>
+                </g>
+
+                <g class="bp-zone" data-division="ergonomics" tabindex="0" role="button" aria-label="Inspect Ergonomics and AI">
+                  <rect x="334" y="146" width="136" height="68" rx="22" class="bp-cockpit"/>
+                  <line x1="470" y1="130" x2="470" y2="230" class="bp-hoop"/>
+                  <line x1="322" y1="136" x2="322" y2="224" class="bp-hoop"/>
+                  <text x="402" y="114" class="bp-label" text-anchor="middle">Cockpit and DIL</text>
+                </g>
+
+                <g class="bp-zone" data-division="electronics" tabindex="0" role="button" aria-label="Inspect Electronics">
+                  <rect x="276" y="156" width="42" height="48" rx="4" class="bp-ecu"/>
+                  <path d="M297 180 L492 180 M398 156 L398 180 M442 204 L492 194" class="bp-wire"/>
+                  <circle cx="297" cy="180" r="6" class="bp-node"/>
+                  <circle cx="470" cy="180" r="6" class="bp-node"/>
+                  <circle cx="534" cy="180" r="6" class="bp-node"/>
+                  <text x="402" y="316" class="bp-label" text-anchor="middle">VCU, CAN, and SDC</text>
+                </g>
+
+                <g class="bp-zone" data-division="operations" tabindex="0" role="button" aria-label="Inspect Marketing, finance, media and web">
+                  <rect x="344" y="48" width="176" height="38" rx="4" class="bp-ledger"/>
+                  <line x1="360" y1="62" x2="462" y2="62" class="bp-wire"/>
+                  <line x1="360" y1="74" x2="430" y2="74" class="bp-wire"/>
+                  <text x="432" y="34" class="bp-label" text-anchor="middle">Cost BOM, BPP, and Ops</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="division-panel" id="division-panel" role="tabpanel" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="team-block" id="team" aria-label="Leadership and department representatives">
+          <h3 class="row-title">Executive oversight and department representatives</h3>
+          <p class="meta-text">Named leadership from our FSUK 2027 Master Programme Management Plan and official department representative posters.</p>
+
+          <div class="leadership-grid" id="leadership-grid"></div>
+
+          <div class="roster-explorer">
+            <div>
+              <div class="roster-filter-bar">
+                <h4 class="row-title">Department representative directory</h4>
+                <select id="roster-section-filter" class="roster-select" aria-label="Filter team directory by department"></select>
+              </div>
+              <div id="roster-table-wrap" aria-live="polite"></div>
+            </div>
+
+            <div class="poster-strip-wrap">
+              <h4 class="row-title">Official recruiter boards</h4>
+              <p class="meta-text">Click any board to inspect all department representative portraits at full resolution.</p>
+              <div class="poster-strip" id="recruiter-posters"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="roadmap" aria-labelledby="roadmap-heading">
+      <div class="container">
+        <div class="heritage-intro">
+          <h2 class="section-heading" id="roadmap-heading">From 2024 Pi-EV foundation to Silverstone 2027</h2>
+          <p class="prose">Grounded in Sri Lanka's oldest engineering faculty since 1950, Optimum Racing built its verified technical baseline through Formula Bharat Pi-EV 2024 and Enginetics '24, scaling now into a 196-task FSUK 2027 Concept Class campaign preparing our 2028 physical electric race car.</p>
+        </div>
+
+        <div class="heritage-grid">
+          <div class="heritage-column">
+            <h3 class="row-title">Verified Peradeniya and club timeline</h3>
+            <ol class="timeline-list" id="heritage-timeline"></ol>
+          </div>
+
+          <div class="heritage-column">
+            <figure class="editorial-figure">
+              <img
+                src="assets/images/workshop-chassis.jpg"
+                alt="Tubular steel and carbon fiber Formula Student chassis mounted on a fabrication jig inside an engineering workshop"
+                width="1200"
+                height="800"
+                loading="lazy"
+              >
+              <figcaption class="meta-text">Design-for-manufacture discipline: freezing the 2027 digital twin so physical 2028 EV fabrication begins cleanly after Gate 3 capital approval.</figcaption>
+            </figure>
+
+            <div class="programme-box">
+              <div class="programme-box-head">
+                <h3 class="row-title">FSUK 2027 programme control</h3>
+                <div class="radio-strip radio-strip-light" id="programme-view-toggle" role="radiogroup" aria-label="Programme control view">
+                  <label class="radio-option">
+                    <input type="radio" name="programme-view" value="gates" checked>
+                    <span>Programme gates</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="programme-view" value="tech">
+                    <span>EV tech controls</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="programme-view-output" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="activities" aria-labelledby="activities-heading">
+      <div class="container">
+        <div class="activities-header">
+          <div>
+            <h2 class="section-heading" id="activities-heading">Get involved on campus and at the workshop</h2>
+            <p class="prose">Optimum Racing and the Automotive Society host self-funding motorsport festivals, RC competitions, industry plant tours, and open technical workshops across the University of Peradeniya.</p>
+          </div>
+
+          <div class="underline-tabs" role="tablist" aria-label="Filter involvement activities" id="activity-filters">
+            <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-activity-filter="all">All activities</button>
+            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-activity-filter="Flagship events">Flagship events</button>
+            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-activity-filter="Technical workshops">Technical workshops</button>
+            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-activity-filter="Design reviews">Design reviews</button>
+          </div>
+        </div>
+
+        <div class="activities-layout">
+          <div class="activities-list" id="activities-list"></div>
+
+          <aside class="involvement-pass" aria-label="Campus involvement pass builder">
+            <h3 class="row-title">Your campus involvement pass</h3>
+            <p class="meta-text">Select any activities on the left to build a personal RSVP schedule for the 2026 to 2027 Peradeniya motorsport calendar.</p>
+
+            <ul class="pass-selected-list" id="pass-selected-list"></ul>
+
+            <form id="activity-pass-form" novalidate>
+              <div class="form-field">
+                <label for="pass-name">Your name</label>
+                <input type="text" id="pass-name" name="name" placeholder="Senura Fernando" required>
+              </div>
+              <div class="form-field" style="margin-top: 0.85rem;">
+                <label for="pass-batch">Batch or affiliation</label>
+                <select id="pass-batch" name="batch" required>
+                  <option value="E/25 Undergraduate">E/25 Undergraduate</option>
+                  <option value="E/24 Undergraduate">E/24 Undergraduate</option>
+                  <option value="E/23 Undergraduate">E/23 Undergraduate</option>
+                  <option value="E/22 Undergraduate">E/22 Undergraduate</option>
+                  <option value="Other UoP Faculty">Other UoP Faculty</option>
+                  <option value="External RC / Industry Guest">External RC / Industry Guest</option>
+                </select>
+              </div>
+              <button type="submit" class="btn-primary">Generate involvement pass</button>
+              <div id="pass-feedback" class="form-feedback" aria-live="polite" style="margin-top: 0.85rem;"></div>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="guidelines" aria-labelledby="guidelines-heading">
+      <div class="container">
+        <div class="dark-header">
+          <h2 class="section-heading" id="guidelines-heading">Master the Formula Student rulebook</h2>
+          <p class="prose prose-dark">Simulate Optimum Racing's active 460-point FSUK 2027 Concept Class scorecard alongside the full 1,000-point 2028 Dynamic Class target, inspect verified EV safety limits, and test the 5-second egress rule.</p>
+        </div>
+
+        <div class="segmented-tabs segmented-tabs-dark" role="tablist" aria-label="Rulebook lab modes" id="rulebook-tabs">
+          <button type="button" class="tab-item is-active" role="tab" aria-selected="true" data-rule-tab="scoring">Concept and dynamic scoring simulator</button>
+          <button type="button" class="tab-item" role="tab" aria-selected="false" data-rule-tab="regs">EV and combustion limits</button>
+          <button type="button" class="tab-item" role="tab" aria-selected="false" data-rule-tab="scrutineering">5-stage scrutineering gate</button>
+        </div>
+
+        <div class="rule-panel is-active" id="rule-panel-scoring" role="tabpanel">
+          <div class="scoring-mode-row">
+            <fieldset class="preset-fieldset">
+              <legend class="meta-text">Select competition class</legend>
+              <div class="radio-strip" id="scoring-class-toggle">
+                <label class="radio-option">
+                  <input type="radio" name="scoring-class" value="concept2027" checked>
+                  <span>FSUK 2027 Concept (460 pts)</span>
+                </label>
+                <label class="radio-option">
+                  <input type="radio" name="scoring-class" value="dynamic1000">
+                  <span>FS 2028 Dynamic (1,000 pts)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="preset-fieldset">
+              <legend class="meta-text">Select target profile</legend>
+              <div class="radio-strip" id="scoring-presets"></div>
+            </fieldset>
+          </div>
+
+          <div class="scoring-layout">
+            <div class="scoring-controls" id="scoring-sliders-container"></div>
+
+            <aside class="scoreboard-panel" aria-live="polite">
+              <div class="score-total-block">
+                <p class="meta-text" id="score-mode-label">FSUK 2027 Concept Class simulation</p>
+                <p class="score-readout"><span id="score-total">407</span> <span class="score-denom" id="score-denom">/ 460</span></p>
+                <p class="prose prose-dark" id="score-insight"></p>
+              </div>
+
+              <div class="score-bars" id="score-bars"></div>
+
+              <p class="meta-text score-footnote" id="score-footnote"></p>
+            </aside>
+          </div>
+        </div>
+
+        <div class="rule-panel" id="rule-panel-regs" role="tabpanel" hidden>
+          <fieldset class="preset-fieldset">
+            <legend class="meta-text">Compare verified FSUK 2027 electric and combustion class rules</legend>
+            <div class="radio-strip" id="class-selector">
+              <label class="radio-option">
+                <input type="radio" name="vehicle-class" value="ev" checked>
+                <span>Electric vehicle class (EV)</span>
+              </label>
+              <label class="radio-option">
+                <input type="radio" name="vehicle-class" value="cv">
+                <span>Combustion vehicle class (CV)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="regs-output" id="regs-output" aria-live="polite"></div>
+        </div>
+
+        <div class="rule-panel" id="rule-panel-scrutineering" role="tabpanel" hidden>
+          <div class="scrutineering-grid">
+            <div class="scrutineering-stages" id="scrutineering-list"></div>
+
+            <div class="egress-lab" aria-live="polite">
+              <h3 class="row-title">5-second driver egress timing check</h3>
+              <p class="prose prose-dark">Under rule IN13.2.7, every Formula Student driver must detach the steering wheel, unbuckle the harness, and place both feet on the pavement in 5.00 seconds or less.</p>
+
+              <div class="egress-display">
+                <p class="score-readout tabular" id="egress-clock">0.00 s</p>
+                <p class="meta-text" id="egress-status">Press start to simulate an official cockpit evacuation clock.</p>
+              </div>
+
+              <div class="egress-actions">
+                <button type="button" class="btn-primary" id="egress-btn">Start egress run</button>
+              </div>
+
+              <p class="meta-text">Best attempt this session: <span class="tabular" id="egress-best">No run recorded</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="paddock" aria-labelledby="paddock-heading">
+      <div class="container">
+        <div class="paddock-top">
+          <h2 class="section-heading" id="paddock-heading">Formula 1 dispatches and club notices</h2>
+          <p class="prose">Technical breakdowns connecting 2026 Formula 1 regulations to Optimum Racing's EV Concept Class development, alongside active semester notices from Peradeniya.</p>
+        </div>
+
+        <div class="paddock-grid">
+          <div class="paddock-articles-col">
+            <div class="underline-tabs" role="tablist" aria-label="Filter dispatches" id="article-filters">
+              <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-article-filter="all">All dispatches</button>
+              <button type="button" class="underline-tab" role="tab" aria-selected="false" data-article-filter="F1 2026 tech">F1 2026 tech</button>
+              <button type="button" class="underline-tab" role="tab" aria-selected="false" data-article-filter="Engineering guides">Engineering guides</button>
+            </div>
+
+            <div id="articles-feed" class="articles-feed"></div>
+
+            <div class="aero-lab" aria-label="Interactive Formula 1 2026 active aerodynamics comparator">
+              <div class="aero-lab-top">
+                <div>
+                  <h3 class="row-title">Interactive 2026 Formula 1 active aero and hybrid comparator</h3>
+                  <p class="meta-text">Switch between Corner mode and Straight mode to inspect wing articulation, downforce balance, and 350 kW MGU-K deployment.</p>
+                </div>
+
+                <div class="radio-strip radio-strip-light" id="aero-mode-toggle" role="radiogroup" aria-label="Active aerodynamics mode">
+                  <label class="radio-option">
+                    <input type="radio" name="aero-mode" value="corner" checked>
+                    <span>Corner mode</span>
+                  </label>
+                  <label class="radio-option">
+                    <input type="radio" name="aero-mode" value="straight">
+                    <span>Straight mode</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="aero-stage">
+                <svg id="f1-aero-svg" class="f1-aero-svg" viewBox="0 0 760 220" role="img" aria-label="Formula 1 2026 side profile active aerodynamics diagram">
+                  <line x1="24" y1="184" x2="736" y2="184" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                  <path id="aero-stream-1" class="aero-stream" d="M24 114 C 130 114, 180 76, 340 70 C 480 65, 570 50, 725 32" fill="none"/>
+                  <path id="aero-stream-2" class="aero-stream" d="M24 142 C 150 142, 220 106, 380 104 C 510 102, 595 82, 725 66" fill="none"/>
+                  <path id="aero-stream-3" class="aero-stream" d="M24 168 C 190 168, 320 170, 520 164 C 600 160, 650 140, 725 128" fill="none"/>
+
+                  <path d="M120 162 L235 126 L360 118 L475 112 L590 132 L632 158 L165 168 Z" fill="#1A324B" stroke="rgba(255,255,255,0.34)" stroke-width="1.5"/>
+                  <path d="M332 118 C 350 96, 392 94, 415 114" fill="none" stroke="#C59B27" stroke-width="2.5"/>
+                  <circle cx="212" cy="154" r="30" fill="#0B1B2B" stroke="#E8EDF1" stroke-width="3"/>
+                  <circle cx="212" cy="154" r="14" fill="none" stroke="#16D3E6" stroke-width="2"/>
+                  <circle cx="578" cy="154" r="30" fill="#0B1B2B" stroke="#E8EDF1" stroke-width="3"/>
+                  <circle cx="578" cy="154" r="14" fill="none" stroke="#16D3E6" stroke-width="2"/>
+
+                  <g id="front-wing-flap" class="wing-flap" transform="translate(118, 152) rotate(-26)">
+                    <rect x="-32" y="-5" width="44" height="10" rx="3" fill="#16D3E6"/>
+                  </g>
+                  <g id="rear-wing-flap" class="wing-flap" transform="translate(646, 98) rotate(-32)">
+                    <rect x="-26" y="-6" width="52" height="11" rx="3" fill="#16D3E6"/>
+                  </g>
+                  <line x1="636" y1="104" x2="624" y2="148" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+                </svg>
+
+                <div class="aero-readouts" id="aero-readouts" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="noticeboard-col" aria-label="Club noticeboard">
+            <div class="noticeboard-head">
+              <h3 class="row-title">Club noticeboard</h3>
+              <div class="underline-tabs" role="tablist" aria-label="Filter club notices" id="notice-filters">
+                <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-notice-filter="Upcoming">Upcoming</button>
+                <button type="button" class="underline-tab" role="tab" aria-selected="false" data-notice-filter="all">All notices</button>
+              </div>
+            </div>
+
+            <div id="noticeboard-list" class="noticeboard-list"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-merch" id="merch" aria-labelledby="merch-heading">
+      <div class="container">
+        <div class="merch-header">
+          <div>
+            <h2 class="section-heading" id="merch-heading">Wear the official Optimum Racing kit</h2>
+            <p class="prose">Official Automotive Society and Optimum Racing apparel designs for the FSUK 2027 campaign. Click any front-and-back render to inspect garment details up close.</p>
+          </div>
+
+          <div class="underline-tabs" role="tablist" aria-label="Filter merchandise" id="merch-filters">
+            <button type="button" class="underline-tab is-active" role="tab" aria-selected="true" data-merch-filter="all">All apparel</button>
+            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-merch-filter="Jerseys">Jerseys</button>
+            <button type="button" class="underline-tab" role="tab" aria-selected="false" data-merch-filter="Official polos">Official polos</button>
+          </div>
+        </div>
+
+        <div class="merch-grid" id="merch-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="join" aria-labelledby="join-heading">
+      <div class="container">
+        <div class="join-grid">
+          <div class="join-form-wrap">
+            <h2 class="section-heading" id="join-heading">Join Optimum Racing at Peradeniya</h2>
+            <p class="prose">Applications welcome E/22 to E/25 undergraduates across the Faculty of Engineering for our FSUK 2027 Concept Class and 2028 Dynamic Class build pipeline.</p>
+
+            <form id="recruit-form" class="recruit-form" novalidate>
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="rec-name">Full name</label>
+                  <input type="text" id="rec-name" name="name" required placeholder="Kavindu Perera">
+                </div>
+                <div class="form-field">
+                  <label for="rec-email">University email</label>
+                  <input type="email" id="rec-email" name="email" required placeholder="e24xxx@eng.pdn.ac.lk">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="rec-dept">Engineering department and batch</label>
+                  <select id="rec-dept" name="department" required>
+                    <option value="">Select department</option>
+                    <option value="Mechanical Engineering">Mechanical Engineering</option>
+                    <option value="Electrical and Electronic Engineering">Electrical and Electronic Engineering</option>
+                    <option value="Computer Engineering">Computer Engineering</option>
+                    <option value="Manufacturing and Industrial Engineering">Manufacturing and Industrial Engineering</option>
+                    <option value="Civil or Chemical Engineering">Civil or Chemical Engineering</option>
+                    <option value="E/25 Common Engineering Intake">E/25 Common Engineering Intake</option>
+                  </select>
+                </div>
+                <div class="form-field">
+                  <label for="rec-division">Preferred club section</label>
+                  <select id="rec-division" name="division" required>
+                    <option value="">Select section</option>
+                    <option value="Battery Pack">Battery Pack</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Vehicle Dynamics">Vehicle Dynamics</option>
+                    <option value="Aerodynamics">Aerodynamics</option>
+                    <option value="Braking and Transmission">Braking and Transmission</option>
+                    <option value="Ergonomics">Ergonomics</option>
+                    <option value="Cross-Department AI Research">Cross-Department AI Research</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Graphic Design and Social Media">Graphic Design and Social Media</option>
+                    <option value="Website Development">Website Development</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="rec-note">Skills, software tools, or engineering goals</label>
+                <textarea id="rec-note" name="note" rows="3" placeholder="Tell our section leads what you want to design, simulate, or organize this season."></textarea>
+              </div>
+
+              <button type="submit" class="btn-primary">Submit club application</button>
+              <div id="recruit-feedback" class="form-feedback" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <aside class="sponsor-panel">
+            <h3 class="row-title">Partner with Optimum Racing FSUK 2027</h3>
+            <p class="prose">Our lean 5-delegate FSUK 2027 Concept Class budget is calibrated at GBP 8,600 (LKR 3,741,000 at 435 LKR/GBP), governed by 30/40/30 milestone-gated disbursement tranches audited by Automotive Society Senior Treasurer Dr. Indrani Kularathna.</p>
+
+            <div class="sponsor-details">
+              <div class="detail-row">
+                <span class="meta-text">Tranche 1 (30 percent, Dec 2026 to Jan 2027)</span>
+                <span>FSUK Part 1 Registration, DCS upload, Gate 1 and Gate 2 freezes, and UK visa initiation.</span>
+              </div>
+              <div class="detail-row">
+                <span class="meta-text">Tranche 2 (40 percent, Feb to Mar 2027)</span>
+                <span>FSUK Part 2 Entry Fee (GBP 918), Faculty-audited PDR (19 Feb), SES/IAD sign-off, and flight lock.</span>
+              </div>
+              <div class="detail-row">
+                <span class="meta-text">Tranche 3 (30 percent, May to Jun 2027)</span>
+                <span>CDR, FDR, final EDR/Cost/BPP/LTS uploads, UK visa approvals, and Faculty mock judging clearance.</span>
+              </div>
+              <div class="detail-row">
+                <span class="meta-text">Previous and service-barter supporters</span>
+                <span>2024 partners Scantek Engineering and Vision International, plus agency barter collaborators VorteX and LightFades.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <span class="brand-logo-frame">
+              <img src="assets/images/logo-optimum.jpg" alt="Optimum Racing emblem" width="36" height="34">
+            </span>
+            <span class="brand-wordmark">Optimum Racing</span>
+          </div>
+          <p class="meta-text">Optimum Racing Club, Automotive Society, Faculty of Engineering, University of Peradeniya, Kandy, Sri Lanka. FSUK 2027 Concept Class (EV) campaign portal.</p>
+        </div>
+
+        <div class="footer-logos" aria-label="Partner and society marks">
+          <span class="footer-logo-chip">
+            <img src="assets/images/logo-automotive-society.jpg" alt="Automotive Society logo" width="66" height="40">
+          </span>
+          <span class="footer-logo-chip">
+            <img src="assets/images/logo-fs.jpg" alt="Formula Student logo" width="78" height="40">
+          </span>
+        </div>
+      </div>
+
+      <div class="footer-links" aria-label="Footer navigation">
+        <a href="#club">Club and team</a>
+        <a href="#roadmap">FSUK 2027 roadmap</a>
+        <a href="#activities">Campus activities</a>
+        <a href="#guidelines">Formula Student rules</a>
+        <a href="#paddock">F1 dispatches</a>
+        <a href="#merch">Official merch</a>
+        <a href="#join">Join and sponsor</a>
+      </div>
+
+      <p class="meta-text footer-note">All club rosters, programme gates, merch items, notices, and F1 briefings are maintained cleanly in data/clubData.js by the Optimum Racing Website Development section.</p>
+    </div>
+  </footer>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+
+  <aside class="drawer" id="article-drawer" role="dialog" aria-modal="true" aria-labelledby="article-drawer-title" hidden>
+    <div class="drawer-header">
+      <span class="meta-text" id="article-drawer-meta"></span>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close article reader">Close</button>
+    </div>
+    <div class="drawer-body" id="article-drawer-body"></div>
+  </aside>
+
+  <aside class="drawer" id="bag-drawer" role="dialog" aria-modal="true" aria-labelledby="bag-drawer-title" hidden>
+    <div class="drawer-header">
+      <h2 class="row-title" id="bag-drawer-title">Team kit pre-order bag</h2>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close kit bag">Close</button>
+    </div>
+    <div class="drawer-body" id="bag-drawer-body"></div>
+  </aside>
+
+  <div class="media-modal" id="media-modal" role="dialog" aria-modal="true" aria-labelledby="media-modal-title" hidden>
+    <div class="media-modal-card">
+      <div class="drawer-header">
+        <h2 class="row-title" id="media-modal-title">Visual preview</h2>
+        <button type="button" class="drawer-close" data-close-drawer aria-label="Close preview">Close</button>
+      </div>
+      <div class="media-modal-body" id="media-modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

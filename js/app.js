@@ -1,0 +1,1358 @@
+import {
+  clubMeta,
+  leadershipTeam,
+  divisions,
+  teamDirectory,
+  recruiterPosters,
+  heritageMilestones,
+  programmeGates,
+  vehicleTechControls,
+  involvementActivities,
+  scoringModes,
+  classRegulations,
+  scrutineeringStages,
+  paddockNotices,
+  paddockArticles,
+  merchBatchPlan,
+  merchItems
+} from "../data/clubData.js";
+
+const STORAGE_BAG_KEY = "optimum_racing_bag_v2";
+const STORAGE_NOTICES_KEY = "optimum_racing_saved_notices_v2";
+const STORAGE_ACTIVITIES_KEY = "optimum_racing_activities_v2";
+
+const state = {
+  activeDivision: divisions[0].id,
+  activeRosterSection: "all",
+  activeProgrammeView: "gates",
+  activeActivityFilter: "all",
+  selectedActivities: loadJson(STORAGE_ACTIVITIES_KEY, ["act-formula-day"]),
+  activeRuleTab: "scoring",
+  scoringClass: "concept2027",
+  scoringPreset: "finalist",
+  scores: { ...scoringModes.concept2027.presets.finalist.values },
+  activeClass: "ev",
+  activeArticleFilter: "all",
+  activeNoticeFilter: "Upcoming",
+  activeMerchFilter: "all",
+  aeroMode: "corner",
+  bag: loadJson(STORAGE_BAG_KEY, []),
+  deliveryMethod: "pickup",
+  savedNotices: loadJson(STORAGE_NOTICES_KEY, []),
+  lastReceipt: null,
+  egress: {
+    running: false,
+    startTime: 0,
+    rafId: null,
+    best: null
+  }
+};
+
+function loadJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function saveJson(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    // Ignore storage quota issues in restricted environments
+  }
+}
+
+function formatLkr(amount) {
+  return `${clubMeta.currency} ${Number(amount).toLocaleString("en-US")}`;
+}
+
+function escapeHtml(text) {
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+/* Header scroll & mobile menu */
+function initHeader() {
+  const header = document.getElementById("site-header");
+  const hero = document.getElementById("top");
+  const toggle = document.getElementById("menu-toggle");
+  const mobileNav = document.getElementById("mobile-nav");
+  let heroOutOfView = false;
+
+  const syncHeader = () => {
+    const scrolled = window.scrollY > 36 || document.documentElement.scrollTop > 36 || heroOutOfView;
+    header.classList.toggle("is-scrolled", scrolled || !mobileNav.hidden);
+  };
+
+  if (hero && "IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        heroOutOfView = !entries[0].isIntersecting;
+        syncHeader();
+      },
+      { threshold: 0.12 }
+    );
+    observer.observe(hero);
+  }
+
+  syncHeader();
+  window.addEventListener("scroll", syncHeader, { passive: true });
+  window.addEventListener("resize", syncHeader, { passive: true });
+
+  toggle.addEventListener("click", () => {
+    const isOpen = !mobileNav.hidden;
+    mobileNav.hidden = isOpen;
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    syncHeader();
+  });
+
+  mobileNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      mobileNav.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      syncHeader();
+    });
+  });
+}
+
+/* Section 1: Interactive Divisions Blueprint + Team Directory & Posters */
+function initDivisions() {
+  const tabList = document.getElementById("division-tabs");
+  const panel = document.getElementById("division-panel");
+  const zones = document.querySelectorAll(".bp-zone");
+
+  tabList.innerHTML = divisions
+    .map(
+      (div) => `
+      <button
+        type="button"
+        class="tab-item ${div.id === state.activeDivision ? "is-active" : ""}"
+        role="tab"
+        aria-selected="${div.id === state.activeDivision}"
+        data-division-tab="${div.id}"
+      >${escapeHtml(div.name)}</button>
+    `
+    )
+    .join("");
+
+  function renderDivision(divisionId) {
+    state.activeDivision = divisionId;
+    const div = divisions.find((item) => item.id === divisionId) || divisions[0];
+
+    tabList.querySelectorAll("[data-division-tab]").forEach((btn) => {
+      const active = btn.dataset.divisionTab === div.id;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    zones.forEach((zone) => {
+      zone.classList.toggle("is-active", zone.dataset.division === div.id);
+    });
+
+    panel.innerHTML = `
+      <p class="division-meta-line">${escapeHtml(div.headcount)} · ${escapeHtml(div.zoneLabel)}</p>
+      <h3 class="row-title">${escapeHtml(div.name)}</h3>
+      <p class="prose">${escapeHtml(div.summary)}</p>
+      <div class="division-specs">
+        <div>
+          <p class="meta-text">Core software and validation tools</p>
+          <p>${escapeHtml(div.tools)}</p>
+        </div>
+        <div>
+          <p class="meta-text">New member entry path</p>
+          <p class="prose">${escapeHtml(div.firstSemester)}</p>
+        </div>
+      </div>
+      <div>
+        <p class="meta-text">FSUK 2027 section deliverables</p>
+        <ul class="division-deliverables">
+          ${div.deliverables.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+        </ul>
+      </div>
+    `;
+  }
+
+  tabList.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-division-tab]");
+    if (!btn) return;
+    renderDivision(btn.dataset.divisionTab);
+  });
+
+  zones.forEach((zone) => {
+    zone.addEventListener("click", () => renderDivision(zone.dataset.division));
+    zone.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        renderDivision(zone.dataset.division);
+      }
+    });
+  });
+
+  renderDivision(state.activeDivision);
+}
+
+function initTeamDirectory() {
+  const leadershipEl = document.getElementById("leadership-grid");
+  const filterSelect = document.getElementById("roster-section-filter");
+  const tableWrap = document.getElementById("roster-table-wrap");
+  const postersEl = document.getElementById("recruiter-posters");
+
+  leadershipEl.innerHTML = leadershipTeam
+    .map(
+      (leader) => `
+      <article class="leader-item">
+        <p class="division-meta-line">${escapeHtml(leader.role)}</p>
+        <h4 class="row-title">${escapeHtml(leader.name)}</h4>
+        <p class="meta-text">${escapeHtml(leader.batch)}</p>
+        <p class="prose">${escapeHtml(leader.focus)}</p>
+      </article>
+    `
+    )
+    .join("");
+
+  filterSelect.innerHTML = `
+    <option value="all">All 11 department sections</option>
+    ${teamDirectory
+      .map((grp) => `<option value="${escapeHtml(grp.section)}">${escapeHtml(grp.section)} (${escapeHtml(grp.track)})</option>`)
+      .join("")}
+  `;
+
+  function renderRoster() {
+    const groups =
+      state.activeRosterSection === "all"
+        ? teamDirectory.slice(0, 4)
+        : teamDirectory.filter((grp) => grp.section === state.activeRosterSection);
+
+    const rows = groups.flatMap((grp) =>
+      grp.members.map((m) => ({
+        section: grp.section,
+        ...m
+      }))
+    );
+
+    const note =
+      state.activeRosterSection === "all"
+        ? `<p class="meta-text" style="margin-top:0.85rem;">Showing Track B operations sections by default. Use the department selector above to inspect Battery Pack, Electronics, Vehicle Dynamics, Aerodynamics, Braking and Transmission, Ergonomics, and Cross-Department AI Research representatives.</p>`
+        : "";
+
+    tableWrap.innerHTML = `
+      <table class="roster-table">
+        <thead>
+          <tr>
+            <th>Representative</th>
+            <th>Batch</th>
+            <th>Section and focus</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows
+            .map(
+              (r) => `
+              <tr>
+                <td><strong>${escapeHtml(r.name)}</strong></td>
+                <td class="meta-text tabular">${escapeHtml(r.batch)}</td>
+                <td class="meta-text">${escapeHtml(r.section)} · ${escapeHtml(r.role)}</td>
+              </tr>
+            `
+            )
+            .join("")}
+        </tbody>
+      </table>
+      ${note}
+    `;
+  }
+
+  filterSelect.addEventListener("change", () => {
+    state.activeRosterSection = filterSelect.value;
+    renderRoster();
+  });
+
+  postersEl.innerHTML = recruiterPosters
+    .map(
+      (poster) => `
+      <button type="button" class="poster-trigger" data-preview-src="${escapeHtml(poster.image)}" data-preview-title="${escapeHtml(poster.title)}">
+        <img src="${escapeHtml(poster.image)}" alt="${escapeHtml(poster.alt)}" width="723" height="1024" loading="lazy">
+      </button>
+    `
+    )
+    .join("");
+
+  renderRoster();
+}
+
+/* Section 2: Heritage & FSUK 2027 Programme Controls */
+function initRoadmap() {
+  const timelineEl = document.getElementById("heritage-timeline");
+  const toggleWrap = document.getElementById("programme-view-toggle");
+  const outputEl = document.getElementById("programme-view-output");
+
+  timelineEl.innerHTML = heritageMilestones
+    .map(
+      (item) => `
+      <li class="timeline-item">
+        <span class="timeline-year">${escapeHtml(item.year)}</span>
+        <div class="timeline-body">
+          <p class="meta-text">${escapeHtml(item.kind)}</p>
+          <h4 class="row-title">${escapeHtml(item.title)}</h4>
+          <p class="prose">${escapeHtml(item.detail)}</p>
+        </div>
+      </li>
+    `
+    )
+    .join("");
+
+  function renderProgrammeView(viewKey) {
+    if (viewKey === "gates") {
+      outputEl.innerHTML = `
+        <p class="meta-text" style="margin-bottom:1rem;">Baseline synchronized to the Faculty of Engineering Academic Calendar (Mid Exams 1 to 5 Feb and 21 to 25 Jun; End Exams 22 Mar to 9 Apr remain zero-work blackouts).</p>
+        <div class="archive-list">
+          ${programmeGates
+            .map(
+              (gate) => `
+              <article class="archive-item">
+                <div class="archive-head">
+                  <span class="division-meta-line tabular">${escapeHtml(gate.code)} · ${escapeHtml(gate.date)}</span>
+                  <span class="meta-text">${escapeHtml(gate.owner)}</span>
+                </div>
+                <h4 class="row-title">${escapeHtml(gate.title)}</h4>
+                <p class="prose">${escapeHtml(gate.deliverable)}</p>
+              </article>
+            `
+            )
+            .join("")}
+        </div>
+      `;
+    } else {
+      outputEl.innerHTML = `
+        <p class="meta-text" style="margin-bottom:1rem;">Design-stage concept targets from our FSUK 2027 Technical Control Register. Candidate hardware remains subject to formal PDR, CDR, and ESA approval.</p>
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Domain</th>
+              <th>Concept target</th>
+              <th>Rule ref</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${vehicleTechControls
+              .map(
+                (row) => `
+                <tr>
+                  <td><strong>${escapeHtml(row.domain)}</strong><div class="meta-text">${escapeHtml(row.basis)}</div></td>
+                  <td class="meta-text tabular">${escapeHtml(row.target)}</td>
+                  <td class="division-meta-line tabular">${escapeHtml(row.ruleRef)}</td>
+                </tr>
+              `
+              )
+              .join("")}
+          </tbody>
+        </table>
+      `;
+    }
+  }
+
+  toggleWrap.addEventListener("change", (event) => {
+    const radio = event.target.closest("input[name='programme-view']");
+    if (!radio) return;
+    state.activeProgrammeView = radio.value;
+    renderProgrammeView(state.activeProgrammeView);
+  });
+
+  renderProgrammeView(state.activeProgrammeView);
+}
+
+/* Section 3: Interactive Campus Involvement Activities Hub */
+function initActivities() {
+  const filterWrap = document.getElementById("activity-filters");
+  const listEl = document.getElementById("activities-list");
+  const selectedEl = document.getElementById("pass-selected-list");
+  const form = document.getElementById("activity-pass-form");
+  const feedback = document.getElementById("pass-feedback");
+
+  function renderSelectedPass() {
+    const chosen = involvementActivities.filter((a) => state.selectedActivities.includes(a.id));
+    if (chosen.length === 0) {
+      selectedEl.innerHTML = `<li class="meta-text">No activities selected yet. Check any event on the left to add it.</li>`;
+      return;
+    }
+    selectedEl.innerHTML = chosen
+      .map((item) => `<li>${escapeHtml(item.title)}<div class="meta-text">${escapeHtml(item.window)}</div></li>`)
+      .join("");
+  }
+
+  function renderActivities() {
+    const filtered =
+      state.activeActivityFilter === "all"
+        ? involvementActivities
+        : involvementActivities.filter((a) => a.category === state.activeActivityFilter);
+
+    listEl.innerHTML = filtered
+      .map((act) => {
+        const checked = state.selectedActivities.includes(act.id);
+        return `
+          <article class="activity-item">
+            <p class="activity-meta">${escapeHtml(act.category)} · ${escapeHtml(act.window)}</p>
+            <h3 class="row-title">${escapeHtml(act.title)}</h3>
+            <p class="meta-text">${escapeHtml(act.venue)} · ${escapeHtml(act.audience)}</p>
+            <p class="prose">${escapeHtml(act.summary)}</p>
+            <ul class="activity-highlights">
+              ${act.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+            <div class="activity-footer">
+              <label class="rsvp-check">
+                <input type="checkbox" data-activity-toggle="${act.id}" ${checked ? "checked" : ""}>
+                <span>${checked ? "Included in your campus pass" : "Add to my campus pass"}</span>
+              </label>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  filterWrap.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-activity-filter]");
+    if (!btn) return;
+    state.activeActivityFilter = btn.dataset.activityFilter;
+    filterWrap.querySelectorAll("[data-activity-filter]").forEach((tab) => {
+      const active = tab.dataset.activityFilter === state.activeActivityFilter;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    renderActivities();
+  });
+
+  listEl.addEventListener("change", (event) => {
+    const input = event.target.closest("[data-activity-toggle]");
+    if (!input) return;
+    const id = input.dataset.activityToggle;
+    if (input.checked) {
+      if (!state.selectedActivities.includes(id)) state.selectedActivities.push(id);
+    } else {
+      state.selectedActivities = state.selectedActivities.filter((item) => item !== id);
+    }
+    saveJson(STORAGE_ACTIVITIES_KEY, state.selectedActivities);
+    renderActivities();
+    renderSelectedPass();
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = String(document.getElementById("pass-name").value || "").trim();
+    const batch = String(document.getElementById("pass-batch").value || "").trim();
+
+    if (!name || state.selectedActivities.length === 0) {
+      feedback.className = "form-feedback";
+      feedback.textContent = "Enter your name and select at least one Peradeniya activity.";
+      return;
+    }
+
+    const code = `OR-ACT-${Math.floor(1000 + Math.random() * 9000)}`;
+    feedback.className = "form-feedback is-success";
+    feedback.textContent = `Pass ${code} saved for ${name} (${batch}) across ${state.selectedActivities.length} selected club activities. Present this reference at the Automotive Society desk.`;
+  });
+
+  renderActivities();
+  renderSelectedPass();
+}
+
+/* Section 4: Dual-Mode Formula Student Rulebook Lab */
+function initRulebook() {
+  const tabList = document.getElementById("rulebook-tabs");
+  const panels = {
+    scoring: document.getElementById("rule-panel-scoring"),
+    regs: document.getElementById("rule-panel-regs"),
+    scrutineering: document.getElementById("rule-panel-scrutineering")
+  };
+
+  tabList.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-rule-tab]");
+    if (!btn) return;
+    const target = btn.dataset.ruleTab;
+    state.activeRuleTab = target;
+
+    tabList.querySelectorAll("[data-rule-tab]").forEach((tab) => {
+      const active = tab.dataset.ruleTab === target;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+    Object.entries(panels).forEach(([key, el]) => {
+      el.hidden = key !== target;
+      el.classList.toggle("is-active", key === target);
+    });
+  });
+
+  initScoringSimulator();
+  initClassComparator();
+  initScrutineeringLab();
+}
+
+function initScoringSimulator() {
+  const classToggle = document.getElementById("scoring-class-toggle");
+  const presetsWrap = document.getElementById("scoring-presets");
+  const slidersContainer = document.getElementById("scoring-sliders-container");
+
+  function renderScoringControls() {
+    const mode = scoringModes[state.scoringClass];
+    presetsWrap.innerHTML = Object.entries(mode.presets)
+      .map(
+        ([key, preset]) => `
+        <label class="radio-option">
+          <input type="radio" name="scoring-preset" value="${key}" ${key === state.scoringPreset ? "checked" : ""}>
+          <span>${escapeHtml(preset.label)}</span>
+        </label>
+      `
+      )
+      .join("");
+
+    const categories = [...new Set(mode.events.map((e) => e.category))];
+    slidersContainer.innerHTML = categories
+      .map((cat) => {
+        const catEvents = mode.events.filter((e) => e.category === cat);
+        const catMax = catEvents.reduce((sum, e) => sum + e.maxPoints, 0);
+        return `
+          <div class="slider-group">
+            <h3 class="row-title">${escapeHtml(cat)} events (${catMax} points max)</h3>
+            ${catEvents
+              .map((evt) => {
+                const val = state.scores[evt.id] ?? 0;
+                return `
+                  <div class="slider-row">
+                    <div class="slider-top">
+                      <label class="slider-name" for="slider-${evt.id}">${escapeHtml(evt.name)}</label>
+                      <span class="slider-val" id="val-${evt.id}">${val} / ${evt.maxPoints}</span>
+                    </div>
+                    <input type="range" id="slider-${evt.id}" min="0" max="${evt.maxPoints}" value="${val}" data-score-id="${evt.id}">
+                    <p class="meta-text slider-desc">${escapeHtml(evt.description)}</p>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      })
+      .join("");
+
+    updateScoreboard();
+  }
+
+  function updateScoreboard() {
+    const mode = scoringModes[state.scoringClass];
+    const total = mode.events.reduce((sum, e) => sum + (state.scores[e.id] || 0), 0);
+    const pct = total / mode.maxTotal;
+
+    document.getElementById("score-mode-label").textContent = mode.label;
+    document.getElementById("score-total").textContent = String(total);
+    document.getElementById("score-denom").textContent = `/ ${mode.maxTotal.toLocaleString("en-US")}`;
+    document.getElementById("score-footnote").textContent = mode.footnote;
+
+    const barsEl = document.getElementById("score-bars");
+    if (state.scoringClass === "concept2027") {
+      const trackA = (state.scores.c_design || 0) + (state.scores.c_lts || 0);
+      const trackB = (state.scores.c_cost || 0) + (state.scores.c_bpp || 0);
+      barsEl.innerHTML = `
+        <div class="bar-item">
+          <div class="bar-label-row">
+            <span>Track A: Engineering Design plus LTS</span>
+            <span class="tabular">${trackA} / 190</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-fill-cyan" style="width:${(trackA / 190) * 100}%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label-row">
+            <span>Track B: Cost CRD plus Business Plan</span>
+            <span class="tabular">${trackB} / 270</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-fill-gold" style="width:${(trackB / 270) * 100}%"></div></div>
+        </div>
+      `;
+
+      document.getElementById("score-insight").textContent =
+        pct >= 0.85
+          ? "Strong Silverstone Concept Class competitiveness across Track A design justification and Track B Cost and Business Plan defense."
+          : "Notice that Track B Cost (150) and Business Plan (120) control 270 of the 460 available Concept Class points alongside Engineering Design and LTS.";
+    } else {
+      const staticScore = (state.scores.design || 0) + (state.scores.cost || 0) + (state.scores.business || 0);
+      const dynamicScore =
+        (state.scores.acceleration || 0) +
+        (state.scores.skidpad || 0) +
+        (state.scores.autocross || 0) +
+        (state.scores.endurance || 0) +
+        (state.scores.efficiency || 0);
+      const enduranceBlock = (state.scores.endurance || 0) + (state.scores.efficiency || 0);
+
+      barsEl.innerHTML = `
+        <div class="bar-item">
+          <div class="bar-label-row">
+            <span>Static defense</span>
+            <span class="tabular">${staticScore} / 325</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-fill-gold" style="width:${(staticScore / 325) * 100}%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label-row">
+            <span>Dynamic track pace</span>
+            <span class="tabular">${dynamicScore} / 675</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-fill-cyan" style="width:${(dynamicScore / 675) * 100}%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label-row">
+            <span>Endurance plus efficiency block</span>
+            <span class="tabular">${enduranceBlock} / 375</span>
+          </div>
+          <div class="bar-track"><div class="bar-fill bar-fill-light" style="width:${(enduranceBlock / 375) * 100}%"></div></div>
+        </div>
+      `;
+
+      document.getElementById("score-insight").textContent =
+        state.scores.endurance === 0
+          ? "Retiring before the 22 km Endurance finish drops up to 375 combined Endurance and Efficiency points in the 2028 Dynamic Class."
+          : pct >= 0.8
+          ? "Podium-caliber balance across static engineering defense and full-distance electric endurance reliability."
+          : "Solid points across static and dynamic blocks. Finishing scrutineering early preserves track time for Endurance.";
+    }
+  }
+
+  classToggle.addEventListener("change", (event) => {
+    const radio = event.target.closest("input[name='scoring-class']");
+    if (!radio) return;
+    state.scoringClass = radio.value;
+    state.scoringPreset = "finalist";
+    state.scores = { ...scoringModes[state.scoringClass].presets.finalist.values };
+    renderScoringControls();
+  });
+
+  presetsWrap.addEventListener("change", (event) => {
+    const radio = event.target.closest("input[name='scoring-preset']");
+    if (!radio) return;
+    state.scoringPreset = radio.value;
+    state.scores = { ...scoringModes[state.scoringClass].presets[radio.value].values };
+    renderScoringControls();
+  });
+
+  slidersContainer.addEventListener("input", (event) => {
+    const input = event.target.closest("[data-score-id]");
+    if (!input) return;
+    const id = input.dataset.scoreId;
+    const evt = scoringModes[state.scoringClass].events.find((item) => item.id === id);
+    if (!evt) return;
+    state.scores[id] = Number(input.value);
+    document.getElementById(`val-${id}`).textContent = `${state.scores[id]} / ${evt.maxPoints}`;
+    updateScoreboard();
+  });
+
+  renderScoringControls();
+}
+
+function initClassComparator() {
+  const selector = document.getElementById("class-selector");
+  const output = document.getElementById("regs-output");
+
+  function renderClass(classKey) {
+    const data = classRegulations[classKey];
+    output.innerHTML = `
+      <div class="regs-head">
+        <h3 class="row-title">${escapeHtml(data.title)}</h3>
+        <p class="prose prose-dark">${escapeHtml(data.subtitle)}</p>
+      </div>
+      <table class="regs-table">
+        <thead>
+          <tr>
+            <th>Regulation area</th>
+            <th>Verified limit</th>
+            <th>Inspection detail</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${data.specs
+            .map(
+              (spec) => `
+              <tr>
+                <td>${escapeHtml(spec.label)}</td>
+                <td class="regs-value">${escapeHtml(spec.value)}</td>
+                <td class="prose-dark">${escapeHtml(spec.note)}</td>
+              </tr>
+            `
+            )
+            .join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  selector.addEventListener("change", (event) => {
+    const radio = event.target.closest("input[name='vehicle-class']");
+    if (!radio) return;
+    state.activeClass = radio.value;
+    renderClass(state.activeClass);
+  });
+
+  renderClass(state.activeClass);
+}
+
+function initScrutineeringLab() {
+  const listEl = document.getElementById("scrutineering-list");
+  listEl.innerHTML = scrutineeringStages
+    .map(
+      (stage) => `
+      <article class="stage-item">
+        <div class="stage-top">
+          <h3 class="row-title">${escapeHtml(stage.name)}</h3>
+          <span class="stage-threshold">${escapeHtml(stage.threshold)}</span>
+        </div>
+        <p class="prose prose-dark">${escapeHtml(stage.detail)}</p>
+      </article>
+    `
+    )
+    .join("");
+
+  const btn = document.getElementById("egress-btn");
+  const clockEl = document.getElementById("egress-clock");
+  const statusEl = document.getElementById("egress-status");
+  const bestEl = document.getElementById("egress-best");
+
+  function tick() {
+    if (!state.egress.running) return;
+    const elapsed = (performance.now() - state.egress.startTime) / 1000;
+    clockEl.textContent = `${elapsed.toFixed(2)} s`;
+    if (elapsed > 5.0) {
+      statusEl.textContent = "Over the 5.00 s limit. Press stop when both feet touch down.";
+    }
+    state.egress.rafId = requestAnimationFrame(tick);
+  }
+
+  btn.addEventListener("click", () => {
+    if (!state.egress.running) {
+      state.egress.running = true;
+      state.egress.startTime = performance.now();
+      btn.textContent = "Feet on pavement (stop)";
+      statusEl.textContent = "Release wheel, unbuckle harness, and clear the cockpit under 5.00 s.";
+      state.egress.rafId = requestAnimationFrame(tick);
+    } else {
+      state.egress.running = false;
+      cancelAnimationFrame(state.egress.rafId);
+      const elapsed = (performance.now() - state.egress.startTime) / 1000;
+      clockEl.textContent = `${elapsed.toFixed(2)} s`;
+      btn.textContent = "Start egress run";
+
+      if (elapsed <= 5.0) {
+        statusEl.textContent = `Pass: Cleared cockpit in ${elapsed.toFixed(2)} s under the 5.00 s rule.`;
+      } else {
+        statusEl.textContent = `Retest required: ${elapsed.toFixed(2)} s exceeds the 5.00 s Formula Student limit.`;
+      }
+
+      if (state.egress.best === null || elapsed < state.egress.best) {
+        state.egress.best = elapsed;
+        bestEl.textContent = `${elapsed.toFixed(2)} s`;
+      }
+    }
+  });
+}
+
+/* Section 5: Paddock Dispatches, Active Aero Lab, & Club Noticeboard */
+function initPaddock() {
+  const filterWrap = document.getElementById("article-filters");
+  const feedEl = document.getElementById("articles-feed");
+
+  function renderArticles() {
+    const filtered =
+      state.activeArticleFilter === "all"
+        ? paddockArticles
+        : paddockArticles.filter((a) => a.category === state.activeArticleFilter);
+
+    feedEl.innerHTML = filtered
+      .map((article, idx) => {
+        if (idx === 0 && article.image) {
+          return `
+            <article class="article-feature">
+              <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" width="1280" height="720" loading="lazy">
+              <p class="article-meta">${escapeHtml(article.category)} · ${escapeHtml(article.date)} · ${escapeHtml(article.readTime)}</p>
+              <button type="button" class="article-title-btn" data-open-article="${article.id}">${escapeHtml(article.title)}</button>
+              <p class="prose">${escapeHtml(article.excerpt)}</p>
+              <button type="button" class="text-action" data-open-article="${article.id}">Read technical dispatch</button>
+            </article>
+          `;
+        }
+        return `
+          <article class="article-row">
+            <p class="article-meta">${escapeHtml(article.category)} · ${escapeHtml(article.date)} · ${escapeHtml(article.readTime)}</p>
+            <button type="button" class="article-title-btn" data-open-article="${article.id}">${escapeHtml(article.title)}</button>
+            <p class="prose">${escapeHtml(article.excerpt)}</p>
+            <button type="button" class="text-action" data-open-article="${article.id}">Read technical dispatch</button>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  filterWrap.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-article-filter]");
+    if (!btn) return;
+    state.activeArticleFilter = btn.dataset.articleFilter;
+    filterWrap.querySelectorAll("[data-article-filter]").forEach((tab) => {
+      const active = tab.dataset.articleFilter === state.activeArticleFilter;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    renderArticles();
+  });
+
+  feedEl.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-open-article]");
+    if (!trigger) return;
+    openArticleDrawer(trigger.dataset.openArticle);
+  });
+
+  renderArticles();
+  initAeroComparator();
+  initNoticeboard();
+}
+
+function initAeroComparator() {
+  const toggleWrap = document.getElementById("aero-mode-toggle");
+  const frontFlap = document.getElementById("front-wing-flap");
+  const rearFlap = document.getElementById("rear-wing-flap");
+  const stream1 = document.getElementById("aero-stream-1");
+  const stream2 = document.getElementById("aero-stream-2");
+  const stream3 = document.getElementById("aero-stream-3");
+  const readouts = document.getElementById("aero-readouts");
+
+  const modes = {
+    corner: {
+      frontTransform: "translate(118, 152) rotate(-28)",
+      rearTransform: "translate(646, 98) rotate(-34)",
+      streams: [
+        "M24 114 C 130 114, 180 72, 340 66 C 480 60, 570 44, 725 22",
+        "M24 142 C 150 142, 220 102, 380 98 C 510 95, 595 76, 725 56",
+        "M24 168 C 190 168, 320 170, 520 162 C 600 156, 650 132, 725 118"
+      ],
+      metrics: [
+        { label: "Wing planes", value: "High-angle Corner mode" },
+        { label: "Hybrid balance", value: "MGU-K braking harvest (up to 9 MJ/lap)" },
+        { label: "Engineering priority", value: "Peak front and rear tire load" }
+      ]
+    },
+    straight: {
+      frontTransform: "translate(118, 152) rotate(-4)",
+      rearTransform: "translate(646, 98) rotate(-3)",
+      streams: [
+        "M24 114 C 160 112, 280 100, 440 96 C 560 93, 640 90, 725 88",
+        "M24 142 C 170 140, 290 124, 440 120 C 560 118, 640 116, 725 114",
+        "M24 168 C 200 168, 350 168, 520 164 C 600 162, 665 160, 725 158"
+      ],
+      metrics: [
+        { label: "Wing planes", value: "Low-drag Straight mode" },
+        { label: "Hybrid balance", value: "Up to 350 kW MGU-K plus ~400 kW ICE" },
+        { label: "Engineering priority", value: "Minimum drag and energy conservation" }
+      ]
+    }
+  };
+
+  function renderAeroMode(modeKey) {
+    const cfg = modes[modeKey];
+    frontFlap.setAttribute("transform", cfg.frontTransform);
+    rearFlap.setAttribute("transform", cfg.rearTransform);
+    stream1.setAttribute("d", cfg.streams[0]);
+    stream2.setAttribute("d", cfg.streams[1]);
+    stream3.setAttribute("d", cfg.streams[2]);
+
+    readouts.innerHTML = cfg.metrics
+      .map(
+        (m) => `
+        <div>
+          <span class="meta-text">${escapeHtml(m.label)}</span>
+          <span class="aero-metric-val">${escapeHtml(m.value)}</span>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  toggleWrap.addEventListener("change", (event) => {
+    const radio = event.target.closest("input[name='aero-mode']");
+    if (!radio) return;
+    state.aeroMode = radio.value;
+    renderAeroMode(state.aeroMode);
+  });
+
+  renderAeroMode(state.aeroMode);
+}
+
+function initNoticeboard() {
+  const filters = document.getElementById("notice-filters");
+  const listEl = document.getElementById("noticeboard-list");
+
+  function renderNotices() {
+    const items =
+      state.activeNoticeFilter === "all"
+        ? paddockNotices
+        : paddockNotices.filter((n) => n.status === state.activeNoticeFilter);
+
+    listEl.innerHTML = items
+      .map((notice) => {
+        const saved = state.savedNotices.includes(notice.id);
+        return `
+          <article class="notice-item">
+            <p class="meta-text">${escapeHtml(notice.category)} · ${escapeHtml(notice.date)}</p>
+            <h4 class="row-title">${escapeHtml(notice.title)}</h4>
+            <p class="notice-venue">${escapeHtml(notice.venue)}</p>
+            <p class="prose">${escapeHtml(notice.summary)}</p>
+            <label class="reminder-toggle">
+              <input type="checkbox" data-notice-save="${notice.id}" ${saved ? "checked" : ""}>
+              <span>${saved ? "Saved to your reminders" : "Save reminder"}</span>
+            </label>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  filters.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-notice-filter]");
+    if (!btn) return;
+    state.activeNoticeFilter = btn.dataset.noticeFilter;
+    filters.querySelectorAll("[data-notice-filter]").forEach((tab) => {
+      const active = tab.dataset.noticeFilter === state.activeNoticeFilter;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    renderNotices();
+  });
+
+  listEl.addEventListener("change", (event) => {
+    const checkbox = event.target.closest("[data-notice-save]");
+    if (!checkbox) return;
+    const id = checkbox.dataset.noticeSave;
+    if (checkbox.checked) {
+      if (!state.savedNotices.includes(id)) state.savedNotices.push(id);
+    } else {
+      state.savedNotices = state.savedNotices.filter((item) => item !== id);
+    }
+    saveJson(STORAGE_NOTICES_KEY, state.savedNotices);
+    renderNotices();
+  });
+
+  renderNotices();
+}
+
+/* Section 6: Official Merch Storefront & Phased Batch Fundraising Panel */
+function initMerch() {
+  const filters = document.getElementById("merch-filters");
+  const gridEl = document.getElementById("merch-grid");
+
+  function renderMerch() {
+    const items =
+      state.activeMerchFilter === "all"
+        ? merchItems
+        : merchItems.filter((item) => item.category === state.activeMerchFilter);
+
+    const cardsHtml = items
+      .map(
+        (item) => `
+        <article class="merch-item" data-merch-card="${item.id}">
+          <button
+            type="button"
+            class="merch-media-btn"
+            data-preview-src="${escapeHtml(item.image)}"
+            data-preview-title="${escapeHtml(item.name)} (front and back)"
+            aria-label="Inspect full front and back render of ${escapeHtml(item.name)}"
+          >
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt)}" width="1024" height="682" decoding="async">
+          </button>
+
+          <div class="merch-info">
+            <p class="division-meta-line">${escapeHtml(item.edition)}</p>
+            <div class="merch-title-row">
+              <h3 class="row-title">${escapeHtml(item.name)}</h3>
+              <span class="merch-price">${formatLkr(item.price)}</span>
+            </div>
+            <p class="meta-text">${escapeHtml(item.fabric)} · ${escapeHtml(item.fit)}</p>
+            <p class="prose">${escapeHtml(item.description)}</p>
+
+            <div class="merch-controls">
+              <div class="size-field">
+                <label for="size-${item.id}">Select size</label>
+                <select id="size-${item.id}" data-size-select="${item.id}">
+                  ${item.sizes
+                    .map((s) => `<option value="${s}" ${s === "M" ? "selected" : ""}>${s}</option>`)
+                    .join("")}
+                </select>
+              </div>
+              <button
+                type="button"
+                class="text-action"
+                data-preview-src="${escapeHtml(item.image)}"
+                data-preview-title="${escapeHtml(item.name)} (front and back)"
+              >Zoom front and back</button>
+            </div>
+
+            <button type="button" class="merch-add-btn" data-add-merch="${item.id}">Add to kit bag</button>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+
+    const campaignPanelHtml =
+      state.activeMerchFilter === "all"
+        ? `
+        <aside class="merch-campaign-panel" aria-label="FSUK 2027 phased apparel fundraising model">
+          <p class="division-meta-line" style="color: var(--accent-cyan);">Self-funding campus apparel model · ${escapeHtml(merchBatchPlan.window)}</p>
+          <h3 class="row-title">Low-risk phased batch drops supporting FSUK 2027</h3>
+          <p class="prose">${escapeHtml(merchBatchPlan.auditNote)}</p>
+
+          <div class="batch-rows">
+            <div class="batch-row">
+              <span>Batch 1 pilot release</span>
+              <span class="batch-val">${merchBatchPlan.pilotUnits} shirts</span>
+            </div>
+            <div class="batch-row">
+              <span>Batch 2 and 3 base target</span>
+              <span class="batch-val">${merchBatchPlan.baseUnits} shirts total</span>
+            </div>
+            <div class="batch-row">
+              <span>Confirmed-demand stretch</span>
+              <span class="batch-val">${merchBatchPlan.stretchUnits} shirts max</span>
+            </div>
+            <div class="batch-row">
+              <span>Fan pilot tier</span>
+              <span class="batch-val">${formatLkr(merchBatchPlan.pilotPriceLkr)} (${formatLkr(merchBatchPlan.netSupportPerFanShirt)} club net)</span>
+            </div>
+          </div>
+
+          <p class="meta-text">Handover via the Automotive Society Desk at Faculty of Engineering, Peradeniya (free) or islandwide courier (+ LKR 650). Pricing can be adjusted anytime in data/clubData.js.</p>
+        </aside>
+      `
+        : "";
+
+    gridEl.innerHTML = cardsHtml + campaignPanelHtml;
+  }
+
+  filters.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-merch-filter]");
+    if (!btn) return;
+    state.activeMerchFilter = btn.dataset.merchFilter;
+    filters.querySelectorAll("[data-merch-filter]").forEach((tab) => {
+      const active = tab.dataset.merchFilter === state.activeMerchFilter;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    renderMerch();
+  });
+
+  gridEl.addEventListener("click", (event) => {
+    const addBtn = event.target.closest("[data-add-merch]");
+    if (!addBtn) return;
+    const id = addBtn.dataset.addMerch;
+    const item = merchItems.find((m) => m.id === id);
+    if (!item) return;
+
+    const card = gridEl.querySelector(`[data-merch-card="${id}"]`);
+    const selectedSize = card.querySelector(`[data-size-select="${id}"]`)?.value || "M";
+    const colorName = item.colors[0].name;
+
+    addToBag(item, colorName, selectedSize);
+    openBagDrawer();
+  });
+
+  renderMerch();
+  syncBagBadge();
+}
+
+function addToBag(item, color, size) {
+  const key = `${item.id}__${color}__${size}`;
+  const existing = state.bag.find((entry) => entry.key === key);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    state.bag.push({
+      key,
+      id: item.id,
+      name: item.name,
+      image: item.image,
+      price: item.price,
+      color,
+      size,
+      qty: 1
+    });
+  }
+  state.lastReceipt = null;
+  saveJson(STORAGE_BAG_KEY, state.bag);
+  syncBagBadge();
+}
+
+function syncBagBadge() {
+  const count = state.bag.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById("bag-count").textContent = String(count);
+}
+
+/* Drawers & Media Lightbox */
+let activeOverlay = null;
+
+function openOverlay(el) {
+  const backdrop = document.getElementById("drawer-backdrop");
+  closeAllOverlays();
+  activeOverlay = el;
+  backdrop.hidden = false;
+  el.hidden = false;
+  document.body.style.overflow = "hidden";
+  const closeBtn = el.querySelector("[data-close-drawer]");
+  if (closeBtn) closeBtn.focus();
+}
+
+function closeAllOverlays() {
+  document.getElementById("drawer-backdrop").hidden = true;
+  document.getElementById("article-drawer").hidden = true;
+  document.getElementById("bag-drawer").hidden = true;
+  document.getElementById("media-modal").hidden = true;
+  document.body.style.overflow = "";
+  activeOverlay = null;
+}
+
+function openMediaPreview(src, title) {
+  document.getElementById("media-modal-title").textContent = title;
+  document.getElementById("media-modal-body").innerHTML = `
+    <img src="${escapeHtml(src)}" alt="${escapeHtml(title)}">
+  `;
+  openOverlay(document.getElementById("media-modal"));
+}
+
+function openArticleDrawer(articleId) {
+  const article = paddockArticles.find((a) => a.id === articleId);
+  if (!article) return;
+
+  document.getElementById("article-drawer-meta").textContent =
+    `${article.category} · ${article.date} · ${article.readTime}`;
+
+  const bodyEl = document.getElementById("article-drawer-body");
+  bodyEl.innerHTML = `
+    <h2 class="drawer-article-title" id="article-drawer-title">${escapeHtml(article.title)}</h2>
+    ${
+      article.image
+        ? `<img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.imageAlt)}" width="1280" height="720">`
+        : ""
+    }
+    <ul class="drawer-takeaways">
+      ${article.takeaways.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}
+    </ul>
+    ${article.body.map((para) => `<p class="prose">${escapeHtml(para)}</p>`).join("")}
+  `;
+
+  openOverlay(document.getElementById("article-drawer"));
+}
+
+function renderBagDrawer() {
+  const bodyEl = document.getElementById("bag-drawer-body");
+
+  if (state.lastReceipt) {
+    bodyEl.innerHTML = `
+      <div class="order-receipt">
+        <p class="division-meta-line">Reservation reference ${escapeHtml(state.lastReceipt.code)}</p>
+        <h3 class="row-title">Pre-order summary ready for club confirmation</h3>
+        <p class="prose">${escapeHtml(state.lastReceipt.summary)}</p>
+        <p class="meta-text">Handover option: ${escapeHtml(state.lastReceipt.deliveryLabel)}</p>
+        <p class="row-title tabular">Total due: ${formatLkr(state.lastReceipt.total)}</p>
+      </div>
+      <button type="button" class="btn-primary" id="copy-receipt-btn">Copy order summary</button>
+      <p class="meta-text" id="copy-status"></p>
+    `;
+
+    document.getElementById("copy-receipt-btn").addEventListener("click", async () => {
+      const text = `Optimum Racing Merch Pre-Order (${state.lastReceipt.code}): ${state.lastReceipt.summary} | ${state.lastReceipt.deliveryLabel} | Total ${formatLkr(state.lastReceipt.total)}`;
+      const status = document.getElementById("copy-status");
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied to clipboard. Share this reference with the Marketing and Finance team.";
+      } catch {
+        status.textContent = text;
+      }
+    });
+    return;
+  }
+
+  if (state.bag.length === 0) {
+    bodyEl.innerHTML = `
+      <p class="prose">Your kit bag is currently empty. Select a size on our official Automotive Society jersey or Optimum Racing polos to reserve team apparel.</p>
+      <a href="#merch" class="btn-primary" data-close-drawer>Browse official kit</a>
+    `;
+    return;
+  }
+
+  const subtotal = state.bag.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const courierFee = state.deliveryMethod === "courier" ? 650 : 0;
+  const grandTotal = subtotal + courierFee;
+
+  bodyEl.innerHTML = `
+    <div>
+      ${state.bag
+        .map(
+          (item) => `
+          <div class="bag-item">
+            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" width="96" height="64">
+            <div>
+              <p class="row-title">${escapeHtml(item.name)}</p>
+              <p class="meta-text">${escapeHtml(item.color)} · Size ${escapeHtml(item.size)}</p>
+              <p class="meta-text tabular">${formatLkr(item.price)} each</p>
+              <div class="bag-item-actions">
+                <div class="qty-control" aria-label="Adjust quantity">
+                  <button type="button" class="qty-btn" data-qty-delta="-1" data-qty-key="${escapeHtml(item.key)}" aria-label="Decrease quantity">-</button>
+                  <span class="qty-val">${item.qty}</span>
+                  <button type="button" class="qty-btn" data-qty-delta="1" data-qty-key="${escapeHtml(item.key)}" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="text-action" data-remove-key="${escapeHtml(item.key)}">Remove</button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("")}
+    </div>
+
+    <div class="bag-summary">
+      <div class="form-field">
+        <label for="bag-delivery">Handover option</label>
+        <select id="bag-delivery">
+          <option value="pickup" ${state.deliveryMethod === "pickup" ? "selected" : ""}>Automotive Society Desk, Peradeniya (Free)</option>
+          <option value="courier" ${state.deliveryMethod === "courier" ? "selected" : ""}>Islandwide courier delivery (+ LKR 650)</option>
+        </select>
+      </div>
+
+      <div class="bag-total-row tabular">
+        <span>Estimated total</span>
+        <span>${formatLkr(grandTotal)}</span>
+      </div>
+
+      <p class="meta-text">Generates an audited club pre-order reference for our phased FSUK 2027 apparel batch.</p>
+
+      <button type="button" class="btn-primary" id="reserve-order-btn">Reserve team pre-order</button>
+    </div>
+  `;
+
+  bodyEl.querySelectorAll("[data-qty-delta]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.qtyKey;
+      const delta = Number(btn.dataset.qtyDelta);
+      const target = state.bag.find((entry) => entry.key === key);
+      if (!target) return;
+      target.qty += delta;
+      if (target.qty <= 0) {
+        state.bag = state.bag.filter((entry) => entry.key !== key);
+      }
+      saveJson(STORAGE_BAG_KEY, state.bag);
+      syncBagBadge();
+      renderBagDrawer();
+    });
+  });
+
+  bodyEl.querySelectorAll("[data-remove-key]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.removeKey;
+      state.bag = state.bag.filter((entry) => entry.key !== key);
+      saveJson(STORAGE_BAG_KEY, state.bag);
+      syncBagBadge();
+      renderBagDrawer();
+    });
+  });
+
+  const deliverySelect = document.getElementById("bag-delivery");
+  if (deliverySelect) {
+    deliverySelect.addEventListener("change", () => {
+      state.deliveryMethod = deliverySelect.value;
+      renderBagDrawer();
+    });
+  }
+
+  const reserveBtn = document.getElementById("reserve-order-btn");
+  if (reserveBtn) {
+    reserveBtn.addEventListener("click", () => {
+      const code = `OR-PDN-${Math.floor(1000 + Math.random() * 9000)}`;
+      const summary = state.bag
+        .map((item) => `${item.qty}x ${item.name} (${item.size})`)
+        .join(", ");
+      const deliveryLabel =
+        state.deliveryMethod === "courier"
+          ? "Islandwide courier delivery"
+          : clubMeta.pickupLocation;
+      state.lastReceipt = {
+        code,
+        summary,
+        deliveryLabel,
+        total: grandTotal
+      };
+      state.bag = [];
+      saveJson(STORAGE_BAG_KEY, state.bag);
+      syncBagBadge();
+      renderBagDrawer();
+    });
+  }
+}
+
+function openBagDrawer() {
+  renderBagDrawer();
+  openOverlay(document.getElementById("bag-drawer"));
+}
+
+function initOverlays() {
+  document.getElementById("open-bag-btn").addEventListener("click", openBagDrawer);
+  document.getElementById("drawer-backdrop").addEventListener("click", closeAllOverlays);
+
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-close-drawer]")) {
+      closeAllOverlays();
+      return;
+    }
+    const previewTrigger = event.target.closest("[data-preview-src]");
+    if (previewTrigger) {
+      openMediaPreview(previewTrigger.dataset.previewSrc, previewTrigger.dataset.previewTitle || "Visual preview");
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && activeOverlay) {
+      closeAllOverlays();
+    }
+  });
+}
+
+/* Section 7: Recruit Form */
+function initRecruitForm() {
+  const form = document.getElementById("recruit-form");
+  const feedback = document.getElementById("recruit-feedback");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const dept = String(formData.get("department") || "").trim();
+    const division = String(formData.get("division") || "").trim();
+
+    if (!name || !email || !dept || !division) {
+      feedback.className = "form-feedback";
+      feedback.textContent = "Please complete your name, university email, department, and preferred section.";
+      return;
+    }
+
+    feedback.className = "form-feedback is-success";
+    feedback.textContent = `Application drafted for ${name} (${dept}) targeting the ${division} section. Connect this form to Netlify Forms, Formspree, or the Automotive Society intake sheet to record live submissions.`;
+    form.reset();
+  });
+}
+
+/* Initialize application */
+initHeader();
+initDivisions();
+initTeamDirectory();
+initRoadmap();
+initActivities();
+initRulebook();
+initPaddock();
+initMerch();
+initOverlays();
+initRecruitForm();
