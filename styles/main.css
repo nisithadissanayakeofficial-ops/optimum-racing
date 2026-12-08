@@ -2934,15 +2934,532 @@ a {
   }
 }
 
+/* ==========================================================================
+   Formula Car Launch Intro, Scroll-Linked Circuit Guide & Motorsport Motion
+   ========================================================================== */
+
+/* Hero Guided Lap Trigger Button */
+.hero-tour-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  background: rgba(0, 216, 240, 0.12);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(0, 216, 240, 0.45);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease), transform 180ms var(--ease);
+}
+
+.hero-tour-btn:hover,
+.hero-tour-btn:focus-visible {
+  background-color: var(--accent-cyan);
+  color: var(--bg-dark);
+  border-color: var(--accent-cyan);
+  transform: translateY(-1px);
+}
+
+/* Opening Formula Car Launch Curtain */
+.car-launch-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.car-launch-overlay.is-active {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+}
+
+.car-launch-overlay.is-fading {
+  opacity: 0;
+  transition: opacity 280ms var(--ease);
+  pointer-events: none;
+}
+
+.launch-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 48%, #0E1F36 0%, #060D17 72%);
+  clip-path: inset(0 0 0 0);
+  will-change: clip-path;
+}
+
+.car-launch-overlay.is-driving .launch-backdrop {
+  animation: launchCurtainWipe 1.28s cubic-bezier(0.28, 0.84, 0.36, 1) 0.48s forwards;
+}
+
+.launch-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(0, 216, 240, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 216, 240, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.launch-center-meta {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  width: min(92vw, 680px);
+}
+
+.start-lights {
+  display: inline-flex;
+  gap: 0.7rem;
+  padding: 0.5rem 0.9rem;
+  background: rgba(6, 13, 23, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  margin-bottom: 1.2rem;
+}
+
+.start-light {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1B2C40;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.car-launch-overlay.is-driving .start-light:nth-child(1) { animation: f1LightPulse 0.48s linear 0.02s forwards; }
+.car-launch-overlay.is-driving .start-light:nth-child(2) { animation: f1LightPulse 0.42s linear 0.09s forwards; }
+.car-launch-overlay.is-driving .start-light:nth-child(3) { animation: f1LightPulse 0.35s linear 0.16s forwards; }
+.car-launch-overlay.is-driving .start-light:nth-child(4) { animation: f1LightPulse 0.28s linear 0.23s forwards; }
+.car-launch-overlay.is-driving .start-light:nth-child(5) { animation: f1LightPulse 0.21s linear 0.30s forwards; }
+
+.launch-eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.launch-title {
+  margin-top: 0.4rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 8vw, 5.75rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+
+.launch-sub {
+  margin-top: 0.65rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--ink-on-dark-muted);
+}
+
+.launch-track-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 63%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.launch-track-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, #00D8F0 50%, #FFFFFF 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.car-launch-overlay.is-driving .launch-track-glow {
+  animation: launchLineSweep 1.28s cubic-bezier(0.28, 0.84, 0.36, 1) 0.46s forwards;
+}
+
+.launch-car-rig {
+  position: absolute;
+  top: 63%;
+  left: 0;
+  width: clamp(240px, 34vw, 440px);
+  transform: translate3d(-480px, -74%, 0);
+  will-change: transform;
+  pointer-events: none;
+  filter: drop-shadow(0 0 18px rgba(0, 216, 240, 0.45));
+}
+
+.car-launch-overlay.is-driving .launch-car-rig {
+  animation: launchCarRocket 1.32s cubic-bezier(0.28, 0.84, 0.36, 1) 0.44s forwards;
+}
+
+.launch-car-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.car-wheel-spin {
+  animation: wheelSpin 0.24s linear infinite;
+}
+
+.launch-rain-light {
+  animation: rainLightBlink 0.22s steps(2, start) infinite;
+}
+
+.launch-skip-btn {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 5;
+  padding: 0.5rem 1rem;
+  background: rgba(6, 13, 23, 0.84);
+  color: #F4F7FA;
+  border: 1px solid rgba(0, 216, 240, 0.4);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+}
+
+.launch-skip-btn:hover,
+.launch-skip-btn:focus-visible {
+  background-color: var(--accent-cyan);
+  color: var(--bg-dark);
+}
+
+/* Staggered Hero Reveal After Car Launch */
+.hero-inner > * {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+body.hero-anim-ready .hero-inner > * {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+}
+
+body.hero-anim-ready.hero-revealed .hero-inner > *:nth-child(1) { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 40ms; }
+body.hero-anim-ready.hero-revealed .hero-inner > *:nth-child(2) { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 110ms; }
+body.hero-anim-ready.hero-revealed .hero-inner > *:nth-child(3) { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 190ms; }
+body.hero-anim-ready.hero-revealed .hero-inner > *:nth-child(4) { opacity: 1; transform: translate3d(0, 0, 0); transition-delay: 260ms; }
+
+/* Desktop Vertical Scroll-Linked Formula Car Track Guide */
+.track-guide {
+  position: fixed;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.45rem;
+  background-color: rgba(6, 13, 23, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 216, 240, 0.26);
+  box-shadow: 0 12px 32px rgba(6, 13, 23, 0.28);
+}
+
+.track-rail-wrap {
+  position: relative;
+  width: 44px;
+  height: 380px;
+}
+
+.track-rail-svg {
+  display: block;
+  width: 44px;
+  height: 380px;
+}
+
+.track-rail-base {
+  stroke: rgba(244, 247, 250, 0.2);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.track-rail-progress {
+  stroke: var(--accent-cyan);
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(0, 216, 240, 0.7));
+}
+
+.track-waypoints {
+  position: absolute;
+  inset: 0;
+}
+
+.track-node-btn {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border: 2px solid rgba(244, 247, 250, 0.48);
+  border-radius: 50%;
+  background: #060D17;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease), background-color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+
+.track-node-btn:hover,
+.track-node-btn:focus-visible {
+  transform: translate(-50%, -50%) scale(1.28);
+  border-color: var(--accent-cyan);
+}
+
+.track-node-btn.is-passed {
+  border-color: var(--accent-cyan);
+  background: rgba(0, 216, 240, 0.35);
+}
+
+.track-node-btn.is-active {
+  border-color: #FFFFFF;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 0 4px rgba(0, 216, 240, 0.25);
+}
+
+.track-car-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 56px;
+  margin-left: -14px;
+  margin-top: -28px;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 0 8px rgba(0, 216, 240, 0.65));
+}
+
+.track-toast {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 24px;
+  width: 196px;
+  padding: 0.58rem 0.78rem;
+  background-color: rgba(6, 13, 23, 0.95);
+  color: #F4F7FA;
+  border: 1px solid rgba(0, 216, 240, 0.38);
+  border-left: 3px solid var(--accent-cyan);
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(10px, 0, 0);
+  transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+}
+
+.track-guide:hover .track-toast,
+.track-guide.is-touring .track-toast,
+.track-toast.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.track-toast-code {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-cyan);
+}
+
+.track-toast-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #FFFFFF;
+}
+
+.track-toast-tip {
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: var(--ink-on-dark-muted);
+}
+
+.track-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.track-ctrl-btn {
+  width: 100%;
+  padding: 0.32rem 0.25rem;
+  background: transparent;
+  color: #F4F7FA;
+  border: 1px solid rgba(244, 247, 250, 0.28);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.track-ctrl-btn:hover,
+.track-ctrl-btn:focus-visible,
+.track-ctrl-btn.is-active {
+  background-color: var(--accent-cyan);
+  border-color: var(--accent-cyan);
+  color: var(--bg-dark);
+}
+
+/* Mobile & Compact Horizontal Racing Progress Car Bar */
+.mobile-track-bar {
+  display: none;
+  position: fixed;
+  top: 76px;
+  left: 0;
+  right: 0;
+  height: 22px;
+  background: rgba(6, 13, 23, 0.92);
+  border-bottom: 1px solid rgba(0, 216, 240, 0.28);
+  z-index: 105;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mobile-track-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-cyan) 100%);
+  box-shadow: 0 0 8px rgba(0, 216, 240, 0.75);
+}
+
+.mobile-track-car {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  width: 46px;
+  height: 16px;
+  will-change: transform;
+  filter: drop-shadow(0 0 6px rgba(0, 216, 240, 0.55));
+}
+
+/* Architectural Scroll Reveals & Micro-Interactions */
+html.reveal-ready .reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 480ms var(--ease), transform 480ms var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html.reveal-ready .reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.spec-tile,
+.benefit-card,
+.achievement-card,
+.gate-card,
+.process-card,
+.partner-card,
+.org-branch-card {
+  transition: transform 220ms var(--ease), border-color 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.spec-tile:hover,
+.achievement-card:hover,
+.gate-card:hover,
+.process-card:hover,
+.partner-card:hover,
+.org-branch-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.gate-card:hover {
+  border-color: var(--accent-cyan);
+}
+
+/* Live Wind-Tunnel Streamline Flow in F1 Active Aero Lab */
+.aero-stream {
+  animation: aeroFlow 1.35s linear infinite;
+}
+
+.f1-aero-svg.is-straight .aero-stream {
+  animation-duration: 0.65s;
+}
+
+@keyframes f1LightPulse {
+  0% { background: #B81D24; box-shadow: 0 0 12px rgba(255, 59, 48, 0.9); }
+  75% { background: #FF3B30; box-shadow: 0 0 14px rgba(255, 59, 48, 1); }
+  100% { background: #00D8F0; box-shadow: 0 0 14px rgba(0, 216, 240, 1); }
+}
+
+@keyframes launchCurtainWipe {
+  0% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 0 100%); }
+}
+
+@keyframes launchLineSweep {
+  0% { transform: scaleX(0); opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0.25; }
+}
+
+@keyframes launchCarRocket {
+  0% { transform: translate3d(-480px, -74%, 0); }
+  100% { transform: translate3d(calc(100vw + 140px), -74%, 0); }
+}
+
+@keyframes wheelSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes rainLightBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@keyframes aeroFlow {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -28; }
+}
+
+@media (max-width: 1399px) {
+  .track-guide {
+    display: none;
+  }
+
+  .mobile-track-bar {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  html.reveal-ready .reveal-item,
+  body.hero-anim-ready .hero-inner > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .aero-stream {
+    animation: none !important;
   }
 }

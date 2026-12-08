@@ -974,6 +974,8 @@ function initAeroComparator() {
 
   function renderAeroMode(modeKey) {
     const cfg = modes[modeKey];
+    const aeroSvg = document.getElementById("f1-aero-svg");
+    if (aeroSvg) aeroSvg.classList.toggle("is-straight", modeKey === "straight");
     frontFlap.setAttribute("transform", cfg.frontTransform);
     rearFlap.setAttribute("transform", cfg.rearTransform);
     stream1.setAttribute("d", cfg.streams[0]);
@@ -1685,6 +1687,357 @@ function initOverlays() {
   });
 }
 
+/* Formula Car Launch Intro, Scroll-Linked Circuit Guide & Motorsport Motion */
+let replayLaunchSequence = () => {};
+
+function initLaunchIntro() {
+  const overlay = document.getElementById("car-launch-overlay");
+  const skipBtn = document.getElementById("launch-skip-btn");
+  if (!overlay) return;
+
+  let timers = [];
+
+  function clearTimers() {
+    timers.forEach((t) => clearTimeout(t));
+    timers = [];
+  }
+
+  function finishIntro() {
+    clearTimers();
+    document.body.classList.add("hero-revealed");
+    overlay.classList.add("is-fading");
+    const t = setTimeout(() => {
+      overlay.classList.remove("is-active", "is-driving", "is-fading");
+      overlay.setAttribute("aria-hidden", "true");
+    }, 280);
+    timers.push(t);
+  }
+
+  function playIntro() {
+    clearTimers();
+    document.body.classList.add("hero-anim-ready");
+    document.body.classList.remove("hero-revealed");
+    overlay.classList.remove("is-driving", "is-fading");
+    overlay.classList.add("is-active");
+    overlay.setAttribute("aria-hidden", "false");
+
+    // Force style recalculation so CSS animations restart cleanly on replay
+    void overlay.offsetWidth;
+    overlay.classList.add("is-driving");
+
+    timers.push(
+      setTimeout(() => {
+        document.body.classList.add("hero-revealed");
+      }, 1520)
+    );
+
+    timers.push(
+      setTimeout(() => {
+        finishIntro();
+      }, 1880)
+    );
+  }
+
+  replayLaunchSequence = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    playIntro();
+  };
+
+  if (skipBtn) {
+    skipBtn.addEventListener("click", finishIntro);
+  }
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && overlay.classList.contains("is-active")) {
+      finishIntro();
+    }
+  });
+
+  // Skip auto-intro only if landing directly on a deep section anchor
+  const deepHash = window.location.hash && window.location.hash !== "#top";
+  if (deepHash) {
+    document.body.classList.add("hero-revealed");
+  } else {
+    playIntro();
+  }
+}
+
+function initTrackGuide() {
+  const guideEl = document.getElementById("track-guide");
+  const progressPath = document.getElementById("track-rail-progress");
+  const waypointsEl = document.getElementById("track-waypoints");
+  const carMarker = document.getElementById("track-car-marker");
+  const toastEl = document.getElementById("track-toast");
+  const toastCode = document.getElementById("track-toast-code");
+  const toastTitle = document.getElementById("track-toast-title");
+  const toastTip = document.getElementById("track-toast-tip");
+  const tourBtn = document.getElementById("guided-tour-btn");
+  const tourLabel = document.getElementById("guided-tour-label");
+  const heroTourBtn = document.getElementById("hero-guided-lap-btn");
+  const replayBtn = document.getElementById("replay-launch-btn");
+  const mobileFill = document.getElementById("mobile-track-fill");
+  const mobileCar = document.getElementById("mobile-track-car");
+
+  if (!guideEl || !progressPath || !waypointsEl || !carMarker) return;
+
+  const sectors = [
+    { id: "top", code: "S01", label: "Who we are", tip: "Optimum Racing · Built on dreams at Peradeniya" },
+    { id: "story", code: "S02", label: "Digital twin", tip: "Explore our EV concept blueprint and 6 career benefits" },
+    { id: "team", code: "S03", label: "Our team", tip: "64 members, FS org chart, mentors, and recruiter boards" },
+    { id: "achievements", code: "S04", label: "Achievements", tip: "2024 Pi-EV 45-page EDP and verified milestones" },
+    { id: "competitions", code: "S05", label: "Competitions", tip: "FSUK 2027 gates and 1,000-pt rulebook simulator" },
+    { id: "news", code: "S06", label: "News & events", tip: "Campus involvement pass, F1 tech, and active aero lab" },
+    { id: "join", code: "S07", label: "Join our team", tip: "29 open roles across 13 teams from the Handbook" },
+    { id: "partners", code: "S08", label: "Partners", tip: "30/40/30 audited tranches and Be a Partner inquiry" },
+    { id: "store", code: "S09", label: "Official store", tip: "Official jerseys, polos, and team pre-order bag" },
+    { id: "contact", code: "S10", label: "Contact", tip: "Reach the Automotive Society desk at Peradeniya" }
+  ];
+
+  const totalLen = progressPath.getTotalLength();
+  progressPath.style.strokeDasharray = String(totalLen);
+  progressPath.style.strokeDashoffset = String(totalLen);
+
+  waypointsEl.innerHTML = sectors
+    .map((sec, idx) => {
+      const frac = idx / (sectors.length - 1);
+      const pt = progressPath.getPointAtLength(totalLen * frac);
+      return `
+        <button
+          type="button"
+          class="track-node-btn ${idx === 0 ? "is-active" : ""}"
+          style="left:${pt.x.toFixed(1)}px;top:${pt.y.toFixed(1)}px;"
+          data-sector-idx="${idx}"
+          data-sector-target="${sec.id}"
+          aria-label="Drive to ${escapeHtml(sec.label)}"
+          title="${escapeHtml(sec.code)} · ${escapeHtml(sec.label)}"
+        ></button>
+      `;
+    })
+    .join("");
+
+  const nodeBtns = Array.from(waypointsEl.querySelectorAll(".track-node-btn"));
+  let currentSectorIdx = 0;
+  let toastHideTimer = null;
+  let rafPending = false;
+  let tourActive = false;
+  let tourTimer = null;
+  let tourStepIdx = 0;
+
+  function showToastForSector(idx, autoHide = true) {
+    const sec = sectors[idx];
+    if (!sec) return;
+    toastCode.textContent = sec.code;
+    toastTitle.textContent = sec.label;
+    toastTip.textContent = sec.tip;
+
+    const frac = idx / (sectors.length - 1);
+    const pt = progressPath.getPointAtLength(totalLen * frac);
+    const clampedTop = Math.max(8, Math.min(312, pt.y - 26));
+    toastEl.style.top = `${clampedTop}px`;
+    toastEl.classList.add("is-visible");
+
+    clearTimeout(toastHideTimer);
+    if (autoHide && !tourActive) {
+      toastHideTimer = setTimeout(() => {
+        toastEl.classList.remove("is-visible");
+      }, 1600);
+    }
+  }
+
+  function updateTrack() {
+    rafPending = false;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+
+    // Update desktop vertical S-curve rail & steering Formula car
+    const dist = totalLen * progress;
+    progressPath.style.strokeDashoffset = String(Math.max(0, totalLen - dist));
+    const pt = progressPath.getPointAtLength(dist);
+    const lookAhead = progressPath.getPointAtLength(Math.min(totalLen, dist + 2.5));
+    const lookBehind = progressPath.getPointAtLength(Math.max(0, dist - 2.5));
+    const angleDeg = (Math.atan2(lookAhead.y - lookBehind.y, lookAhead.x - lookBehind.x) * 180) / Math.PI - 90;
+
+    carMarker.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) rotate(${angleDeg.toFixed(1)}deg)`;
+
+    // Update mobile / compact top racing car bar
+    if (mobileFill && mobileCar) {
+      mobileFill.style.width = `${(progress * 100).toFixed(2)}%`;
+      const travelPx = Math.max(0, window.innerWidth - 52) * progress;
+      mobileCar.style.transform = `translate3d(${travelPx.toFixed(1)}px, 0, 0)`;
+    }
+
+    // Detect active sector
+    const markerY = window.innerHeight * 0.36;
+    let activeIdx = 0;
+    sectors.forEach((sec, idx) => {
+      const el = document.getElementById(sec.id);
+      if (!el) return;
+      if (el.getBoundingClientRect().top <= markerY) {
+        activeIdx = idx;
+      }
+    });
+
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24) {
+      activeIdx = sectors.length - 1;
+    }
+
+    nodeBtns.forEach((btn, idx) => {
+      btn.classList.toggle("is-active", idx === activeIdx);
+      btn.classList.toggle("is-passed", idx < activeIdx);
+    });
+
+    if (activeIdx !== currentSectorIdx) {
+      currentSectorIdx = activeIdx;
+      showToastForSector(activeIdx, true);
+    }
+  }
+
+  function scheduleTrackUpdate() {
+    if (!rafPending) {
+      rafPending = true;
+      requestAnimationFrame(updateTrack);
+    }
+  }
+
+  function stopGuidedTour() {
+    if (!tourActive) return;
+    tourActive = false;
+    clearTimeout(tourTimer);
+    guideEl.classList.remove("is-touring");
+    if (tourBtn) tourBtn.classList.remove("is-active");
+    if (tourLabel) tourLabel.textContent = "Tour";
+    if (heroTourBtn) heroTourBtn.textContent = "Take a guided lap";
+    toastHideTimer = setTimeout(() => toastEl.classList.remove("is-visible"), 1400);
+  }
+
+  function stepGuidedTour() {
+    if (!tourActive) return;
+    if (tourStepIdx >= sectors.length) {
+      stopGuidedTour();
+      return;
+    }
+    const sec = sectors[tourStepIdx];
+    const targetEl = document.getElementById(sec.id);
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      currentSectorIdx = tourStepIdx;
+      showToastForSector(tourStepIdx, false);
+    }
+    tourStepIdx += 1;
+    tourTimer = setTimeout(stepGuidedTour, 2400);
+  }
+
+  function toggleGuidedTour() {
+    if (tourActive) {
+      stopGuidedTour();
+      return;
+    }
+    tourActive = true;
+    tourStepIdx = currentSectorIdx >= sectors.length - 1 ? 0 : currentSectorIdx + 1;
+    guideEl.classList.add("is-touring");
+    if (tourBtn) tourBtn.classList.add("is-active");
+    if (tourLabel) tourLabel.textContent = "Stop";
+    if (heroTourBtn) heroTourBtn.textContent = "Stop guided lap";
+    stepGuidedTour();
+  }
+
+  waypointsEl.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-sector-target]");
+    if (!btn) return;
+    stopGuidedTour();
+    const idx = Number(btn.dataset.sectorIdx);
+    const el = document.getElementById(btn.dataset.sectorTarget);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToastForSector(idx, true);
+    }
+  });
+
+  waypointsEl.addEventListener("mouseover", (event) => {
+    const btn = event.target.closest("[data-sector-idx]");
+    if (!btn) return;
+    showToastForSector(Number(btn.dataset.sectorIdx), false);
+  });
+
+  if (tourBtn) tourBtn.addEventListener("click", toggleGuidedTour);
+  if (heroTourBtn) heroTourBtn.addEventListener("click", toggleGuidedTour);
+  if (replayBtn) {
+    replayBtn.addEventListener("click", () => {
+      stopGuidedTour();
+      replayLaunchSequence();
+    });
+  }
+
+  // Cancel auto-tour gracefully if the user manually interacts with scroll
+  window.addEventListener("wheel", stopGuidedTour, { passive: true });
+  window.addEventListener("touchstart", stopGuidedTour, { passive: true });
+  window.addEventListener("keydown", (event) => {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Space", " "].includes(event.key)) {
+      stopGuidedTour();
+    }
+  });
+
+  window.addEventListener("scroll", scheduleTrackUpdate, { passive: true });
+  window.addEventListener("resize", scheduleTrackUpdate, { passive: true });
+  updateTrack();
+}
+
+function initScrollMotion() {
+  const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || !("IntersectionObserver" in window)) return;
+
+  document.documentElement.classList.add("reveal-ready");
+
+  const revealTargets = document.querySelectorAll(
+    ".spec-tile, .benefit-card, .comp-stat, .org-branch-card, .leader-item, .achievement-card, .gate-card, .process-card, .partner-card, .merch-item"
+  );
+
+  revealTargets.forEach((el, idx) => {
+    el.classList.add("reveal-item");
+    el.style.setProperty("--reveal-delay", `${(idx % 4) * 55}ms`);
+  });
+
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+  );
+
+  revealTargets.forEach((el) => revealObserver.observe(el));
+
+  // Animate team composition numbers smoothly once in view
+  const compStrip = document.getElementById("member-composition");
+  if (compStrip) {
+    const countObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries[0].isIntersecting) return;
+        compStrip.querySelectorAll(".comp-val").forEach((el) => {
+          const target = Number(el.textContent.trim());
+          if (!Number.isFinite(target) || target <= 0) return;
+          const duration = 680;
+          const start = performance.now();
+          const step = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+        countObserver.disconnect();
+      },
+      { threshold: 0.25 }
+    );
+    countObserver.observe(compStrip);
+  }
+}
+
 /* Initialize application */
 initHeader();
 initStory();
@@ -1699,3 +2052,6 @@ initPartners();
 initMerch();
 initContactForm();
 initOverlays();
+initScrollMotion();
+initTrackGuide();
+initLaunchIntro();
