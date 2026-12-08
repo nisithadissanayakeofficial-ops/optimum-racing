@@ -3,45 +3,193 @@ export const clubMeta = {
   societyName: "Automotive Society",
   university: "University of Peradeniya",
   faculty: "Faculty of Engineering",
-  location: "Peradeniya, Kandy, Sri Lanka",
+  tagline: "#BUILT ON DREAMS",
+  closingLine: "Join us. Build something legendary.",
+  location: "Faculty of Engineering, University of Peradeniya, Peradeniya 20400, Kandy, Sri Lanka",
   contactEmail: "optimumracing@eng.pdn.ac.lk",
   pickupLocation: "Automotive Society Desk, Faculty of Engineering, Peradeniya",
+  recruitmentFormUrl: "",
+  recruitmentFormLabel: "Official UoP Recruitment Form",
   currency: "LKR",
   campaignTitle: "FSUK 2027 Concept Class (EV)",
+  handbookCycle: "2025 / 2026 Recruitment Handbook",
   seniorTreasurer: "Dr. Indrani Kularathna"
+};
+
+export const storyBeats = {
+  whoWeAre:
+    "Optimum Racing is the Formula Student electric racing team of the Automotive Society at the Faculty of Engineering, University of Peradeniya.",
+  whatWeBuild: {
+    stageBadge: "Concept design & digital twin stage",
+    honestyNote:
+      "We do not have a completed physical race car yet. Our 2026 to 2027 season focuses on engineering, validating, and freezing a competition-ready electric Concept Class digital twin for IMechE Formula Student UK 2027 at Silverstone, preparing clean physical fabrication for 2028.",
+    nonConfidentialHighlights: [
+      {
+        label: "Architecture",
+        value: "Single-motor RWD EV",
+        detail: "Evaluating EMRAX 228 MV, BAMOCAR PG-D3 inverter, and Drexler LSD candidates."
+      },
+      {
+        label: "Power & Voltage Ceiling",
+        value: "80 kW / 600 V DC",
+        detail: "Molicel INR-21700-P45B accumulator study with Orion BMS 2 and strict section limits."
+      },
+      {
+        label: "Target Mass & Packaging",
+        value: "Under 230 kg",
+        detail: "Double-wishbone suspension, 95th-percentile cockpit ergonomics, and full-car CFD aero."
+      },
+      {
+        label: "Validation Stack",
+        value: "CAD, FEA, CFD & DIL",
+        detail: "SOLIDWORKS, ANSYS, OpenFOAM 2606, OptimumK, ADAMS, and IPG CarMaker Driver-in-the-Loop."
+      }
+    ]
+  },
+  whyWeDoIt: {
+    headline: "Why we build at Peradeniya",
+    summary:
+      "Formula Student is an international engineering design competition across 20+ countries and 600+ universities worldwide. Every team operates like a real vehicle manufacturer developing a prototype evaluated for engineering rigor, cost realism, business viability, and track endurance.",
+    ambition:
+      "At Sri Lanka's oldest engineering faculty, Optimum Racing turns classroom theory into disciplined electric motorsport engineering while mentoring junior E/24 and E/25 undergraduates into global automotive builders."
+  },
+  nextMilestone: {
+    code: "GATE 0 & GATE 1",
+    date: "12 Dec 2026 to 22 Jan 2027",
+    title: "Driver Envelope Release & Electrical Interface Baseline",
+    detail:
+      "Ergonomics hands over the 95th-percentile Percy reach envelope on 12 December ahead of Braking sizing lock, followed by the 22 January HV/LV boundary baseline and 19 February Faculty-audited Preliminary Design Review."
+  }
+};
+
+export const careerBenefits = [
+  {
+    code: "01",
+    title: "Practical Application",
+    detail:
+      "Bridge classroom theory and real-world engineering by designing, building, and testing electric race cars."
+  },
+  {
+    code: "02",
+    title: "Interdisciplinary Learning",
+    detail:
+      "Combine mechanical, electrical, and software engineering knowledge for holistic automotive understanding."
+  },
+  {
+    code: "03",
+    title: "Project Management",
+    detail:
+      "Gain hands-on experience in planning, budgeting, milestone reviews, and time management on a real engineering project."
+  },
+  {
+    code: "04",
+    title: "Industry Experience",
+    detail:
+      "Build engineering validation, fabrication, and compliance skills highly valued by global automotive and engineering employers."
+  },
+  {
+    code: "05",
+    title: "Networking",
+    detail:
+      "Connect with industry professionals, faculty advisers, and corporate sponsors leading to internships, jobs, and mentorship."
+  },
+  {
+    code: "06",
+    title: "Skill Development",
+    detail:
+      "Develop CAD, FEA, CFD, data analysis, programming, presentation, and leadership skills to become versatile and employable."
+  }
+];
+
+export const orgStructure = {
+  ceoTitle: "Team Principal / CEO",
+  ceoHolder: "Malith Samarakoon · Overall strategy, Faculty Board compliance & UK delegation",
+  branches: [
+    {
+      role: "Chief Technical Officer (CTO)",
+      holder: "Anumapa Dewpura · Track A Technical Directorate",
+      teams: [
+        "Aerodynamics Team",
+        "Powertrain Team",
+        "Chassis & Structures Team",
+        "Electrical & Electronics Team",
+        "Vehicle Dynamics Team",
+        "Manufacturing & Testing"
+      ]
+    },
+    {
+      role: "Chief Financial Officer (CFO)",
+      holder: "Audited with Senior Treasurer Dr. Indrani Kularathna",
+      teams: [
+        "Finance Team",
+        "Cost & Business Presentation"
+      ]
+    },
+    {
+      role: "Chief Operations Officer (COO)",
+      holder: "Track B Commercial & Campus Operations",
+      teams: [
+        "Marketing & Media Team",
+        "Sponsorship & Relations Team",
+        "Logistics & Events Team"
+      ]
+    }
+  ],
+  trackside: {
+    role: "Racing Director",
+    note: "Trackside competition operations & Driver-in-the-Loop preparation",
+    teams: ["Driver Team", "Pit Crew", "Data Analysis"]
+  }
 };
 
 export const leadershipTeam = [
   {
     name: "Dr. Indrani Kularathna",
-    batch: "Faculty",
+    batch: "Faculty Adviser & Mentor",
+    category: "Mentor",
     role: "Senior Treasurer, Automotive Society",
-    focus: "Audits all sponsorship tranches, event income statements within 7 working days, and Faculty Board compliance."
+    focus:
+      "Mentors team governance, audits all sponsorship tranches and event income statements within 7 working days, and oversees Faculty Board compliance."
   },
   {
     name: "Malith Samarakoon",
-    batch: "Executive",
-    role: "Chief Executive Officer (CEO)",
-    focus: "Leads Faculty Board compliance, design gate sign-off, sponsor partnerships, and UK delegation readiness."
+    batch: "Executive Leadership",
+    category: "CEO",
+    role: "Team Principal / Chief Executive Officer (CEO)",
+    focus:
+      "Leads overall club direction, Faculty Board compliance, design gate sign-off, sponsor partnerships, and FSUK 2027 delegation readiness."
   },
   {
     name: "Anumapa Dewpura",
-    batch: "Executive",
+    batch: "Executive Leadership",
+    category: "CTO",
     role: "Chief Technical Officer (CTO)",
-    focus: "Directs Track A Technical Directorate across all six engineering departments and cross-department integration."
+    focus:
+      "Directs the Track A Technical Directorate across all six engineering departments, AI research pairs, and full-vehicle CAD/FEA/CFD integration."
   },
   {
     name: "Sansith Marshall",
-    batch: "E/22",
+    batch: "E/22 · Official Member",
+    category: "Lead",
     role: "Marketing and Finance Section Representative",
-    focus: "Leads Track B operations, corporate sponsorship pitches, grants, Business Plan Presentation, and campus events."
+    focus:
+      "Leads Track B operations, corporate sponsorship pitches, STEM grants, Business Plan Presentation, and campus motorsport events."
   },
   {
     name: "Sasitha",
-    batch: "Electronics",
+    batch: "Electronics Lead",
+    category: "Lead",
     role: "Electronics Section Head",
-    focus: "Oversees the 8-member Electronics team covering LV power tree, VCU, CAN network, shutdown safety, and ESF evidence."
+    focus:
+      "Oversees the 8-member Electronics division covering LV power tree, VCU architecture, dual CAN network, shutdown safety, and ESF evidence."
   }
+];
+
+export const memberComposition = [
+  { label: "Total active roster", value: "64", note: "Undergraduates across E/22 to E/25 batches" },
+  { label: "Official members", value: "27", note: "Core section representatives and subsystem leads" },
+  { label: "Active volunteers", value: "37", note: "Junior builders training toward 2028 physical EV fabrication" },
+  { label: "Club sections", value: "12", note: "Track A engineering, AI research, and Track B operations" }
 ];
 
 export const divisions = [
@@ -68,7 +216,7 @@ export const divisions = [
     zoneLabel: "12 V LV tree, VCU candidate, dual CAN bus, and safety shutdown",
     summary:
       "Architects the low-voltage power tree, dual CAN network, dashboard interface, and independent safety shutdown circuit (SDC) including IMD, TSAL, APPS, and BSPD plausibility logic.",
-    tools: "EasyEDA, KiCad, CAN Matrix Design, FMEA, ESA Gate Reviews",
+    tools: "Altium Designer, EasyEDA, KiCad, CAN Matrix Design, FMEA, ESA Gate Reviews",
     firstSemester:
       "Extract clause-by-clause T11 and EV3 to EV6 requirements, build the electrical component register, and model steady-state and peak LV loads.",
     deliverables: [
@@ -84,7 +232,7 @@ export const divisions = [
     zoneLabel: "Double-wishbone suspension, steering, tyres, and chassis",
     summary:
       "Leads four 4-person squads across tyre mechanics, suspension geometry, steering, and chassis packaging to lock hardpoints by the 29 January VD Freeze and validate Lap Time Simulation inputs.",
-    tools: "OptimumK, ADAMS, IPG CarMaker LTS, SOLIDWORKS, Ansys FEA",
+    tools: "OptimumK, OptimumG, ADAMS, IPG CarMaker LTS, SOLIDWORKS, Ansys FEA",
     firstSemester:
       "Analyze Hoosier 16x6.0-10 tyre load sensitivity, map double-wishbone bump steer and ride-height windows, and audit whole-car mass under the 230 kg target.",
     deliverables: [
@@ -99,14 +247,14 @@ export const divisions = [
     headcount: "8 members (7 reassigned post-VD handoff)",
     zoneLabel: "Front and rear wings, sidepod cooling ducts, and full-car CFD",
     summary:
-      "Begins dedicated full-car CFD immediately after the 12 February VD handoff, optimizing front and rear wing packages, mounting load cases, and sidepod radiator/battery airflow ducts.",
-    tools: "Ansys Fluent, OpenFOAM, SOLIDWORKS Surfacing, Composite BOM",
+      "Begins dedicated full-car CFD immediately after the 12 February VD handoff, optimizing front and rear wing packages, undertray, diffuser, mounting load cases, and sidepod battery cooling ducts.",
+    tools: "Ansys Fluent, Ansys ACP, SimScale, OpenFOAM, SOLIDWORKS Surfacing",
     firstSemester:
       "Check mesh sensitivity on baseline wing profiles, evaluate downforce-to-drag balance with the Aero-VD AI pair, and document wing mounting brackets for the Cost BOM.",
     deliverables: [
       "Baseline and variant full-car CFD pressure, drag, and aero-balance study",
       "Aero package release (Gate 4, 19 March) with mounting load cases and Frame/Body BOM",
-      "Digital fit check and planned track validation matrix for static judging"
+      "Composite laminate modeling and planned track validation matrix for static judging"
     ]
   },
   {
@@ -116,13 +264,13 @@ export const divisions = [
     zoneLabel: "EMRAX 228 RWD concept, Drexler LSD, and dual hydraulic brakes",
     summary:
       "Sizes the single-motor rear-wheel-drive transmission evaluating EMRAX 228 MV and Drexler LSD alongside a dual-circuit hydraulic braking system engineered for dry 4-wheel lock and mechanical BOTS.",
-    tools: "SOLIDWORKS CAD, Static and Thermal FEA, IPG CarMaker, Drivetrain Sizing",
+    tools: "SOLIDWORKS CAD, Static and Thermal FEA, MATLAB, IPG CarMaker",
     firstSemester:
       "Calculate caliper piston areas, master cylinder bores, gear reduction ratios, and torque-path scatter-shield wall thicknesses for Concept SES and ESF submissions.",
     deliverables: [
       "Dual hydraulic circuit calculations for 4-wheel lock plus mechanical BOTS and BSPD logic",
       "Drivetrain static and fatigue FEA on differential mounts, casing, and half-shafts",
-      "360-degree rotating-component scatter shields and fire-resistant firewall separation"
+      "360-degree rotating-component scatter shields and regenerative braking integration"
     ]
   },
   {
@@ -132,7 +280,7 @@ export const divisions = [
     zoneLabel: "95th-percentile Percy cockpit, 5 s egress, DIL, and AI pairs",
     summary:
       "Sets the opening Gate 0 driver reach envelope on 12 December using 95th-percentile Percy manikin studies, 60 kN seat punch-through FEA, and Driver-in-the-Loop training, joined by three paired AI optimization analysts.",
-    tools: "SOLIDWORKS Manikin, 60 kN Seat FEA, IPG CarMaker DIL, Surrogate Optimization",
+    tools: "SOLIDWORKS Manikin, 60 kN Seat FEA, IPG CarMaker DIL, Python, ROS/Surrogate ML",
     firstSemester:
       "Run anthropometric cockpit reach studies, check harness tab area (60 to 90 mm squared), or join paired multi-physics sweeps across Ergo-Braking, Battery-Electronics, and Aero-VD.",
     deliverables: [
@@ -291,6 +439,41 @@ export const recruiterPosters = [
   }
 ];
 
+export const achievementsHighlights = [
+  {
+    year: "2024",
+    tag: "Technical foundation",
+    metric: "45-Page EV EDP",
+    title: "Formula Bharat Pi-EV Powertrain Engineering Design Presentation",
+    detail:
+      "Completed an in-depth 45-page EV powertrain study benchmarking Samsung 30T, 40T, Sony VTC6, and Molicel P45B cells alongside EMRAX 228, BAMOCAR D3, and Orion BMS 2 architecture."
+  },
+  {
+    year: "2024",
+    tag: "Audited campus event",
+    metric: "LKR 4,610 Net Surplus",
+    title: "Enginetics '24 Delivered with Corporate Backing & Audited Accounts",
+    detail:
+      "Executed Enginetics '24 under Automotive Society governance with backing from Scantek Engineering and Vision International, proving financial accountability and event delivery."
+  },
+  {
+    year: "2025 to 2026",
+    tag: "Organizational scale",
+    metric: "64 Active Members",
+    title: "Two-Track Restructuring Across 12 Engineering & Operations Sections",
+    detail:
+      "Mobilized 27 official members and 37 active volunteers under an academic-synced 196-task FSUK 2027 Master Programme protecting University of Peradeniya exam windows."
+  },
+  {
+    year: "2026 to 2027",
+    tag: "Active international target",
+    metric: "FSUK 2027 Silverstone",
+    title: "Electric Concept Class Digital Twin & 2028 Dynamic Build Pipeline",
+    detail:
+      "Advancing through Gates G0 to G6 toward the 460-point IMechE Formula Student UK Concept Class judging in July 2027 as the technical launchpad for Sri Lanka's next student-built electric race car."
+  }
+];
+
 export const heritageMilestones = [
   {
     year: "1950",
@@ -420,6 +603,411 @@ export const vehicleTechControls = [
   }
 ];
 
+export const applicationSteps = [
+  {
+    step: "01",
+    title: "Read the Recruitment Handbook thoroughly",
+    detail: "Review every subsystem role, responsibility, and preferred skill before selecting your target track."
+  },
+  {
+    step: "02",
+    title: "Fill out the Recruitment Form",
+    detail: "Submit thoughtful, honest answers to the questionnaire explaining your engineering or operational motivation."
+  },
+  {
+    step: "03",
+    title: "Prepare your CV professionally in PDF format",
+    detail: "First-stage screening is CV-based. Keep layout clear, factual, and tailored to your target subsystem."
+  },
+  {
+    step: "04",
+    title: "Prepare a technical or creative portfolio",
+    detail: "Include CAD models, FEA/CFD simulations, code repositories, graphics, or past project summaries showing your skills."
+  },
+  {
+    step: "05",
+    title: "Study the Formula Student Rulebook",
+    detail: "Shortlisted candidates are tested on Formula Student rules and engineering fundamentals during the interview."
+  }
+];
+
+export const openPositions = [
+  {
+    id: "pos-vd",
+    title: "Vehicle Dynamics Engineer",
+    group: "Mechanical & Chassis",
+    positions: 2,
+    positionsLabel: "2 positions",
+    degree: "Mechanical Engineering Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Establish performance targets for the race car based on competition requirements",
+      "Tire Modelling: Develop mathematical tire models using tire data",
+      "Suspension Modelling: Model suspension geometry mathematically",
+      "Lap-time Simulation: Combine all models to predict car performance",
+      "Use multi-body simulation for acceleration, braking, and cornering scenarios",
+      "Develop data acquisition systems for testing and performance analysis"
+    ],
+    skills: [
+      "Mechanical Engineering Undergraduate",
+      "Basic knowledge of vehicle dynamics principles",
+      "Strong mathematical and problem-solving skills",
+      "Experience with MATLAB / Simulink",
+      "Knowledge of Optimum G or Adams (advantage)",
+      "Proficiency in C++, Python, or Java"
+    ]
+  },
+  {
+    id: "pos-brakes",
+    title: "Brakes Engineer",
+    group: "Mechanical & Chassis",
+    positions: 2,
+    positionsLabel: "2 positions",
+    degree: "Mechanical Engineering Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Pedal box design, simulation, and manufacturing for ergonomics and safety",
+      "Select brake pads, rotors, and components meeting performance requirements",
+      "Develop mathematical model of braking system behaviour",
+      "CFD simulations to optimize cooling ducts around brake components",
+      "Streamline implementation of regenerative braking for energy recovery",
+      "Research latest braking technology and materials"
+    ],
+    skills: [
+      "Mechanical Engineering Undergraduate",
+      "Basic knowledge of braking systems, materials, and design",
+      "Proficiency in SolidWorks CAD software",
+      "Knowledge of FEA tools such as ANSYS",
+      "Proficiency in MATLAB",
+      "Knowledge of CFD and thermal analysis tools"
+    ]
+  },
+  {
+    id: "pos-chassis",
+    title: "Chassis Engineer",
+    group: "Mechanical & Chassis",
+    positions: 2,
+    positionsLabel: "2 positions",
+    degree: "Mechanical Engineering Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Design and manufacture the chassis for the Formula Student car",
+      "Conduct FEA to simulate structural behaviour under different loading conditions",
+      "Collaborate to ensure chassis integrates with suspension and powertrain",
+      "Create a mockup chassis to verify design and dimensions before manufacturing",
+      "Manufacture chassis jigs including base jig and sub-jigs",
+      "Develop and implement torsional rigidity and fatigue testing protocols"
+    ],
+    skills: [
+      "Mechanical Engineering Undergraduate",
+      "Proficiency in SolidWorks CAD software",
+      "Knowledge of FEA tools such as ANSYS",
+      "Ability to work with power tools and fabrication equipment",
+      "Practical, hands-on workshop experience (advantage)",
+      "Knowledge of automotive systems integration"
+    ]
+  },
+  {
+    id: "pos-aero",
+    title: "Aerodynamics Engineer",
+    group: "Mechanical & Chassis",
+    positions: 2,
+    positionsLabel: "2 positions",
+    degree: "Mechanical Engineering Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Design front/rear wings, undertray, diffuser, body panels, and side pods",
+      "Develop 3D CAD models and run CFD simulations to optimise aero performance",
+      "Perform FEA to design aero mountings and ensure structural integrity",
+      "Optimise aero balance and create an aero map for different track setups",
+      "Model composite laminates using ANSYS ACP for manufacturing",
+      "Carry out carbon or glass fibre manufacturing of designed components"
+    ],
+    skills: [
+      "Mechanical Engineering Undergraduate",
+      "Understanding of racecar aerodynamics principles",
+      "Proficiency in SolidWorks for aero component design",
+      "Experience with ANSYS / SimScale CFD software",
+      "Knowledge of composite materials and manufacturing",
+      "ANSYS ACP composite laminate modelling (advantage)"
+    ]
+  },
+  {
+    id: "pos-driverless",
+    title: "Driverless System Engineer",
+    group: "Electrical & Autonomous",
+    positions: 3,
+    positionsLabel: "3 positions",
+    degree: "ME / COM / EE / IT Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Develop algorithms for autonomous driving: perception, localisation, and planning",
+      "Work on LiDAR, cameras, and radar sensors and integrate with onboard systems",
+      "Design and develop software for real-time data processing and decision-making",
+      "Test and validate driverless functions in simulation and on actual vehicle",
+      "Collaborate with electrical and mechanical subsystems for system integration",
+      "Assist in documenting design, development, and testing processes"
+    ],
+    skills: [
+      "ME / COM / EE / IT Undergraduate",
+      "Understanding of autonomous vehicle technologies",
+      "Strong foundation in C++ or Python for algorithm development",
+      "Experience with robotics or automotive software development",
+      "Familiarity with PID control and state-space representation",
+      "ROS, Gazebo, or similar simulation tools (advantage)"
+    ]
+  },
+  {
+    id: "pos-hv",
+    title: "Electronics Engineer - High Voltage",
+    group: "Electrical & Autonomous",
+    positions: 2,
+    positionsLabel: "2 positions",
+    degree: "Mechanical or Electrical Engineering Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Design and implement electrical architecture: HV system, battery pack, and wire harness",
+      "Battery pack modelling using MATLAB and Simscape",
+      "Design accumulator casing and carry out FEA to ensure safety",
+      "Conduct thermal analysis and simulations for battery cooling systems",
+      "Design and manufacture battery hand cart for transport and maintenance",
+      "PCB design, debugging, and component soldering within ongoing projects"
+    ],
+    skills: [
+      "Mechanical or Electrical Engineering Undergraduate",
+      "Knowledge of battery pack design and HV system components",
+      "Understanding of Battery Management Systems (BMS)",
+      "Knowledge of HV safety requirements and regulations",
+      "Experience with SolidWorks and ANSYS",
+      "PCB design using Altium Designer"
+    ]
+  },
+  {
+    id: "pos-lv",
+    title: "Electronics Engineer - Low Voltage",
+    group: "Electrical & Autonomous",
+    positions: 2,
+    positionsLabel: "2 positions",
+    degree: "Mechanical or EE Engineering Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Design LV electrical systems: power distribution, sensors, and control systems",
+      "Design and build custom PCBs for vehicle systems",
+      "Develop vehicle data acquisition system and software interfaces",
+      "Develop and maintain CAN communication network of the vehicle",
+      "Develop real-time telemetry systems to monitor vehicle performance",
+      "Research and develop custom Battery Management System (BMS)"
+    ],
+    skills: [
+      "Mechanical or EE Engineering Undergraduate",
+      "Familiarity with Altium, Eagle, or similar EDA tools",
+      "Experience with C/C++, JAVA, or MATLAB programming",
+      "Knowledge of CAN, LIN, and Ethernet communication protocols",
+      "Basic knowledge of battery management systems"
+    ]
+  },
+  {
+    id: "pos-suspension",
+    title: "Suspension Engineer",
+    group: "Mechanical & Chassis",
+    positions: 3,
+    positionsLabel: "3 positions",
+    degree: "Mechanical Engineering Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Design and optimise suspension geometry and wheel assembly",
+      "Conduct kinematics and dynamics analyses using Adams and Optimum Kinematics",
+      "Perform FEA to evaluate suspension components for strength and durability",
+      "Select springs and dampers based on performance requirements and budget",
+      "Develop testing equipment and procedures such as test rigs and DAQ systems",
+      "Collaborate with aerodynamics to optimise wheel assembly for stability"
+    ],
+    skills: [
+      "Mechanical Engineering Undergraduate",
+      "Basic understanding of suspension geometry and kinematics",
+      "Proficiency in SolidWorks CAD software",
+      "Knowledge of FEA tools such as ANSYS",
+      "Experience with Adams or Optimum Kinematics (advantage)",
+      "Understanding of spring rates, damping, camber, and toe settings"
+    ]
+  },
+  {
+    id: "pos-powertrain",
+    title: "Powertrain Engineer",
+    group: "Electrical & Autonomous",
+    positions: 3,
+    positionsLabel: "3 positions",
+    degree: "Mechanical or Electrical Engineering Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Design and optimise mechanical components: motor, chain drive, and drivetrain",
+      "Conduct FEA simulations to optimise powertrain component design",
+      "Create powertrain model using MATLAB and Simulink for simulation",
+      "Develop and implement thermal management and cooling system",
+      "Conduct dyno testing to evaluate performance and efficiency",
+      "Implement regenerative braking system to improve energy recovery"
+    ],
+    skills: [
+      "Mechanical or Electrical Engineering Undergraduate",
+      "Knowledge of electric powertrain systems",
+      "Strong understanding of mechanics, dynamics, and thermodynamics",
+      "Proficiency in SolidWorks 3D modelling",
+      "Knowledge of ANSYS FEA and CFD tools",
+      "Proficiency in MATLAB and Simulink"
+    ]
+  },
+  {
+    id: "pos-ergo",
+    title: "Ergonomics Engineer",
+    group: "Mechanical & Chassis",
+    positions: 1,
+    positionsLabel: "1 position",
+    degree: "Mechanical Engineering Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Develop designs and modifications to improve ergonomic comfort and safety",
+      "Work closely with driver to gather feedback on design and fabrication",
+      "Develop and test seat designs including headrest and harness attachment",
+      "Manufacture ergonomic jigs and measurement tools for the cockpit",
+      "Design and optimise dashboard layout for visibility and ease of use",
+      "Manufacture firewalls meeting safety regulations for driver protection"
+    ],
+    skills: [
+      "Mechanical Engineering Undergraduate",
+      "Awareness of safety regulations related to ergonomics",
+      "Proficiency in SolidWorks CAD software",
+      "Basic knowledge of ergonomic assessment tools"
+    ]
+  },
+  {
+    id: "pos-steering",
+    title: "Steering Engineer",
+    group: "Mechanical & Chassis",
+    positions: 2,
+    positionsLabel: "2 positions",
+    degree: "Mechanical Engineering Undergraduate",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Analyse kinematics of the steering system for wheel motion vs steering input",
+      "Analyse dynamics of steering system to determine response to external forces",
+      "Develop and implement testing protocols to ensure performance standards",
+      "Collaborate with suspension and vehicle dynamics engineers for overall safety",
+      "Develop steering data acquisition system (angle, torque, wheel position)"
+    ],
+    skills: [
+      "Mechanical Engineering Undergraduate",
+      "Knowledge of steering and vehicle dynamics principles",
+      "Basic knowledge of steering system testing procedures",
+      "Experience with SolidWorks CAD software",
+      "Knowledge of ANSYS FEA tools",
+      "Experience with MATLAB simulation software"
+    ]
+  },
+  {
+    id: "pos-pm",
+    title: "Project Management Team",
+    group: "Operations & Media",
+    positions: 4,
+    positionsLabel: "4 positions (Business: 2 | Finance: 2)",
+    degree: "Open to all departments",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Identify and secure sponsorships and negotiate partnership terms with sponsors",
+      "Develop fundraising campaigns and strategies to raise team funds",
+      "Develop a comprehensive business plan including marketing strategies",
+      "Deliver Business Plan Presentations and Cost Reports for competition",
+      "Manage team finances including budgeting, cash flow, and reporting",
+      "Manage human resources: recruiting, training, and supervising members"
+    ],
+    skills: [
+      "Open to all departments",
+      "Background in Business, Finance, or Accounting; CIMA/AAT/CA (advantage)",
+      "Strong proficiency in English (written and verbal)",
+      "Excellent presentation and communication skills",
+      "Good interpersonal skills with sponsors and stakeholders",
+      "Familiarity with marketing and fundraising strategies"
+    ]
+  },
+  {
+    id: "pos-marketing",
+    title: "Social Media & Marketing Team",
+    group: "Operations & Media",
+    positions: 3,
+    positionsLabel: "3 positions",
+    degree: "Open to all departments",
+    commitment: "Minimum 25 hrs/week (Handbook requirement)",
+    responsibilities: [
+      "Develop and maintain team brand consistency across all channels",
+      "Create content: social media posts, blog posts, press releases, and videos",
+      "Design graphics and visual assets: logos, branding, infographics, and posters",
+      "Cover photography and videography requirements for all team events",
+      "Develop and manage the team website keeping all content current",
+      "Design team vehicle livery aligned with branding strategy"
+    ],
+    skills: [
+      "Open to all departments",
+      "Creative mindset for unique and engaging marketing content",
+      "Strong English communication skills",
+      "Experience in website development and maintenance",
+      "Knowledge of UI/UX design principles",
+      "Experience with Photoshop, Lightroom, and Premiere Pro"
+    ]
+  }
+];
+
+export const partnerRecords = {
+  pastAndBarter: [
+    {
+      name: "Scantek Engineering",
+      type: "2024 Event Partner",
+      detail: "Supported Enginetics '24 under the Automotive Society at the Faculty of Engineering, Peradeniya."
+    },
+    {
+      name: "Vision International",
+      type: "2024 Event Partner",
+      detail: "Backed Optimum Racing and Automotive Society student technical engagement during the 2024 cycle."
+    },
+    {
+      name: "VorteX",
+      type: "Service-Barter Collaborator",
+      detail: "Creative and digital production support collaborating with Optimum Racing's campaign visibility."
+    },
+    {
+      name: "LightFades",
+      type: "Service-Barter Collaborator",
+      detail: "Media and visual storytelling collaborator supporting event photography and showcase deliverables."
+    }
+  ],
+  tranches: [
+    {
+      phase: "Tranche 1 · 30% (Dec 2026 to Jan 2027)",
+      detail: "FSUK Part 1 Registration, DCS upload, Gate 1 and Gate 2 freezes, and UK visa initiation."
+    },
+    {
+      phase: "Tranche 2 · 40% (Feb to Mar 2027)",
+      detail: "FSUK Part 2 Entry Fee (GBP 918), Faculty-audited PDR (19 Feb), SES/IAD sign-off, and flight lock."
+    },
+    {
+      phase: "Tranche 3 · 30% (May to Jun 2027)",
+      detail: "CDR, FDR, final EDR/Cost/BPP/LTS uploads, UK visa approvals, and Faculty mock judging clearance."
+    }
+  ],
+  partnershipTracks: [
+    {
+      tier: "Title & Principal Sponsorship",
+      benefit: "Prominent livery placement on the FSUK 2027 digital twin and 2028 car, Motorsport Summit keynote visibility, and direct engineering talent pipeline."
+    },
+    {
+      tier: "Technical, Software & Hardware Partner",
+      benefit: "Support CAD/FEA/CFD licenses, EV accumulator components, PCB fabrication, or IPG CarMaker testing equipment with full technical acknowledgement."
+    },
+    {
+      tier: "Workshop, Manufacturing & Industry Mentor",
+      benefit: "Host undergraduate plant visits, advise Cost Report manufacturing quotes, and join Faculty mock design judging panels."
+    }
+  ]
+};
+
 export const involvementActivities = [
   {
     id: "act-formula-day",
@@ -503,28 +1091,28 @@ export const scoringModes = {
     label: "FSUK 2027 Concept Class (460 pts)",
     maxTotal: 460,
     footnote:
-      "Reflects Optimum Racing's active 2027 FSUK Concept Class static scorecard: Engineering Design 150, Cost and Manufacturing 150, Business Plan Presentation 120, and Lap Time Simulation / Virtual Dynamics 40 (460 total; no physical dynamic race).",
+      "Optimum Racing's active 2027 FSUK Concept Class static scorecard: Engineering Design 150, Cost and Manufacturing 150, Business Plan Presentation 120, and Lap Time Simulation / Virtual Dynamics 40 (460 total; no physical dynamic race).",
     events: [
       {
         id: "c_design",
         name: "Engineering design (EDR and DSS)",
         category: "Static",
         maxPoints: 150,
-        description: "Judges defend full-vehicle EV CAD, FEA, CFD, SES/ESF compliance, and design trade-offs."
+        description: "Judges evaluate layout, technical design, construction, implementation, and reasoning behind the EV concept."
       },
       {
         id: "c_cost",
         name: "Cost and manufacturing (CRD)",
         category: "Static",
         maxPoints: 150,
-        description: "Audits the Frame and Body Bill of Materials, process steps, and live supplier quotations."
+        description: "Audits the Frame and Body Bill of Materials, manufacturing steps, live supplier quotes, and Real Case reasoning."
       },
       {
         id: "c_bpp",
         name: "Business plan presentation (BPP)",
         category: "Static",
         maxPoints: 120,
-        description: "Commercial case, target market, and financial model pitched to industry judges."
+        description: "10-minute commercial pitch to a fictitious manufacturing company followed by a 5-minute Q&A."
       },
       {
         id: "c_lts",
@@ -550,80 +1138,80 @@ export const scoringModes = {
     }
   },
   dynamic1000: {
-    label: "FS 2028 Dynamic Class (1,000 pts)",
+    label: "Formula Student 1,000-Point Class (Handbook)",
     maxTotal: 1000,
     footnote:
-      "Standard 1,000-point FSAE and Formula Student Dynamic Class scorecard targeted for Optimum Racing's 2028 physical EV transition: Static 325 plus Dynamic 675.",
+      "Matches the Optimum Racing Recruitment Handbook 1,000-point Formula Student distribution targeted for our 2028 physical EV: Static 325 (Design 150, Cost 100, Business 75) plus Dynamic 675 (Acceleration 75, Skid Pad 75, Autocross 100, Efficiency 100, Endurance 325).",
     events: [
       {
         id: "design",
         name: "Engineering design",
         category: "Static",
         maxPoints: 150,
-        description: "Judges inspect CAD rigor, FEA validation, manufacturing logic, and subsystem trade-offs."
+        description: "Begins with a technical report detailing design and construction; jury assesses layout, implementation, and concept reasoning."
       },
       {
         id: "cost",
         name: "Cost and manufacturing",
         category: "Static",
         maxPoints: 100,
-        description: "Audits the complete Bill of Materials, process selection, and real-world production realism."
+        description: "Written cost report covering vehicle components and manufacturing steps, plus a Real Case challenge."
       },
       {
         id: "business",
         name: "Business plan presentation",
         category: "Static",
         maxPoints: 75,
-        description: "Tests commercial viability by pitching the prototype as a niche motorsport product."
+        description: "10-minute pitch to judges acting as a fictitious manufacturing company, followed by a 5-minute Q&A."
       },
       {
         id: "acceleration",
-        name: "Acceleration sprint",
+        name: "Acceleration",
         category: "Dynamic",
-        maxPoints: 100,
-        description: "75-meter standing-start straight sprint measuring longitudinal grip and power delivery."
+        maxPoints: 75,
+        description: "Evaluates how quickly the car accelerates over 75 meters in a straight line from a standing start."
       },
       {
         id: "skidpad",
-        name: "Skidpad cornering",
+        name: "Skid pad",
         category: "Dynamic",
         maxPoints: 75,
-        description: "Figure-eight circular track evaluating steady-state lateral acceleration and balance."
+        description: "Vehicles complete two circuits of a figure-eight track; the second lap is measured for lateral acceleration."
       },
       {
         id: "autocross",
-        name: "Autocross agility",
+        name: "Autocross",
         category: "Dynamic",
-        maxPoints: 125,
-        description: "Tight 0.8 km to 1.5 km handling course with slaloms, hairpins, and quick direction changes."
-      },
-      {
-        id: "endurance",
-        name: "Endurance race",
-        category: "Dynamic",
-        maxPoints: 275,
-        description: "22 km relay test with a mid-race driver swap that rewards durability and thermal stability."
+        maxPoints: 100,
+        description: "Vehicles race a 1 km track with straights, curves, and chicanes; determines starting position for Endurance."
       },
       {
         id: "efficiency",
-        name: "Energy efficiency",
+        name: "Efficiency",
         category: "Dynamic",
         maxPoints: 100,
-        description: "Scored concurrently during Endurance based on electrical or fuel energy consumed against pace."
+        description: "Measured during Endurance based on energy consumption relative to speed, rewarding smart energy management."
+      },
+      {
+        id: "endurance",
+        name: "Endurance",
+        category: "Dynamic",
+        maxPoints: 325,
+        description: "Accounts for roughly one-third of all available points across a demanding 22-kilometer handling circuit."
       }
     ],
     presets: {
       baseline: {
         label: "Rookie debut",
-        values: { design: 98, cost: 68, business: 56, acceleration: 54, skidpad: 45, autocross: 64, endurance: 110, efficiency: 42 }
+        values: { design: 98, cost: 68, business: 56, acceleration: 42, skidpad: 45, autocross: 56, efficiency: 48, endurance: 145 }
       },
       finalist: {
         label: "Balanced finalist",
-        values: { design: 132, cost: 86, business: 66, acceleration: 82, skidpad: 64, autocross: 104, endurance: 224, efficiency: 81 }
+        values: { design: 132, cost: 86, business: 66, acceleration: 62, skidpad: 64, autocross: 84, efficiency: 82, endurance: 268 }
       },
       podium: {
         label: "Endurance specialist",
-        values: { design: 120, cost: 82, business: 58, acceleration: 74, skidpad: 60, autocross: 98, endurance: 262, efficiency: 94 }
+        values: { design: 122, cost: 82, business: 60, acceleration: 58, skidpad: 60, autocross: 82, efficiency: 94, endurance: 308 }
       }
     }
   }
@@ -693,6 +1281,16 @@ export const scrutineeringStages = [
 ];
 
 export const paddockNotices = [
+  {
+    id: "notice-recruitment",
+    date: "2025 / 2026 Intake",
+    category: "Recruitment",
+    status: "Upcoming",
+    title: "29 Open Team Positions across 13 Formula Student Roles",
+    venue: "Faculty of Engineering, University of Peradeniya",
+    summary:
+      "Review the Recruitment Handbook, prepare a PDF CV and technical portfolio, and study the Formula Student Rulebook before submitting your application."
+  },
   {
     id: "notice-summit",
     date: "Late Nov to Dec 2026",
@@ -818,9 +1416,9 @@ export const paddockArticles = [
     featured: false,
     title: "How Optimum Racing protects academic exams while building for Silverstone",
     excerpt:
-      "With 64 active members across E/22 to E/25 batches, our academic-synced Master Schedule caps weekly hours and enforces zero mandatory work during exams.",
+      "With 64 active members across E/22 to E/25 batches, our academic-synced Master Schedule enforces zero mandatory work during Faculty exams.",
     takeaways: [
-      "Weekly workloads are capped at 5 to 8 hours during active teaching weeks with a 17.9% reserve buffer.",
+      "Core teaching weeks run structured deliverables with a 17.9% schedule reserve buffer across all 196 tasks.",
       "Mandatory club blackouts pause deliverables during Mid-Semester Exams (1 to 5 Feb, 21 to 25 Jun) and End Exams (22 Mar to 9 Apr).",
       "Cross-batch deputies keep design reviews moving smoothly when E/22 members enter Industrial Training after 25 April 2027."
     ],

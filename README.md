@@ -1,18 +1,18 @@
-# Optimum Racing Club | University of Peradeniya
+# Optimum Racing | University of Peradeniya
 
-Official static website template for **Optimum Racing Club**, operating under the **Automotive Society**, Faculty of Engineering, University of Peradeniya, tailored to the **FSUK 2027 Concept Class (EV)** campaign and 2028 Dynamic Class roadmap.
+Official vanilla HTML, CSS, and JavaScript website for **Optimum Racing**, the Formula Student electric racing team operating under the **Automotive Society**, Faculty of Engineering, University of Peradeniya (`#BUILT ON DREAMS`).
 
-## Included Club Assets and Programme Data
+## Website Plan (2026/2027) & Recruitment Handbook Integration
 
-- **Official Brand Logos**: Optimum Racing emblem (`assets/images/logo-optimum.jpg`), Automotive Society mark (`assets/images/logo-automotive-society.jpg`), and Formula Student wordmark (`assets/images/logo-fs.jpg`).
-- **Official Apparel Storefront**: Front-and-back official garment renders (`merch-jersey-autosoc.jpg`, `merch-polo-navy.jpg`, `merch-polo-gold.jpg`) paired with the FSUK 2027 phased batch model (50-shirt pilot at LKR 2,000, scaling to 150 base / 300 stretch) and a persistent pre-order kit bag.
-- **Leadership, 12-Department Roster, and Recruiter Boards**: Named leadership (`Dr. Indrani Kularathna`, `Malith Samarakoon`, `Anumapa Dewpura`, `Sansith Marshall`, `Sasitha`), interactive directory across all 11 named sections, and full-resolution lightbox viewer for all three Meet Our Recruiters posters (`team-recruiters-1.jpg` to `team-recruiters-3.jpg`).
-- **FSUK 2027 Programme Control and Heritage**: Verified 2024 Formula Bharat Pi-EV and Enginetics '24 history, academic-synced Gate 0 to Gate 6 roadmap, EV technical control baseline (`EMRAX 228 MV`, `BAMOCAR PG-D3`, `Molicel P45B`, `Orion BMS 2`), and dual-mode Concept Class (460 pts) plus Dynamic Class (1,000 pts) scoring simulator.
-- **Campus Involvement Hub**: Interactive activity pass builder covering Formula Day at Pera (All-Island RC Open and Efac Juniors), the Motorsport Summit (Falcon EV, Dilantha, Yevan David), the EV and F1/Moto2 Awareness Workshop, the Industry Field Visit, and DIL Simulator Trials.
+- **9-Tab Navigation**: Home (accessed via logo), Our Team, Achievements, News & Events, Competitions, Join Our Team, Partners, Store, and Contact.
+- **7-Beat Storytelling Flow**: Minimalist architectural storytelling inspired by McLaren Racing with an icon-driven midnight navy, cyan, and white palette: Who we are, What we are building (transparent digital twin concept stage), Why we do it (6 Education & Career Benefits), How we get there, Who makes it happen, Where we are heading, and How to take part.
+- **Recruitment Handbook 2025/2026**: Official Formula Student Team Structure org chart (CEO, CTO, CFO, COO, Racing Director), 5-Step Application Process, interactive explorer covering all 13 roles (29 open positions) with one-click role pre-fill, and configurable Google Form routing (`clubMeta.recruitmentFormUrl` in `data/clubData.js`).
+- **Competitions & Dual-Mode Rulebook Lab**: FSUK 2027 Concept Class programme gates (G0 to G6), EV tech controls, dual-mode scoring simulator (460-pt FSUK 2027 Concept Class and exact 1,000-pt Recruitment Handbook distribution: 325 Static + 675 Dynamic), EV vs CV rule limits, and 5-stage scrutineering with 5-second egress timer.
+- **Partners, Contact, News & Store**: Dedicated Partners & "Be a Partner" inquiry form, Contact hub, Campus Involvement Pass RSVP builder, Formula 1 2026 dispatches and active aero comparator, and Official Merch Store with front-and-back garment zoom and persistent Kit Bag drawer.
 
 ## Editing Content
 
-All club leadership, department rosters, programme gates, campus activities, F1 dispatches, notices, and merch pricing live in `data/clubData.js`.
+All club leadership, department rosters, open positions, Google Form link (`clubMeta.recruitmentFormUrl`), achievements, partners, programme gates, campus events, F1 dispatches, notices, and merch pricing live in `data/clubData.js`.
 
 ## Local Preview
 

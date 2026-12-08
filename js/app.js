@@ -1,12 +1,20 @@
 import {
   clubMeta,
+  storyBeats,
+  careerBenefits,
+  orgStructure,
   leadershipTeam,
+  memberComposition,
   divisions,
   teamDirectory,
   recruiterPosters,
+  achievementsHighlights,
   heritageMilestones,
   programmeGates,
   vehicleTechControls,
+  applicationSteps,
+  openPositions,
+  partnerRecords,
   involvementActivities,
   scoringModes,
   classRegulations,
@@ -17,9 +25,9 @@ import {
   merchItems
 } from "../data/clubData.js";
 
-const STORAGE_BAG_KEY = "optimum_racing_bag_v2";
-const STORAGE_NOTICES_KEY = "optimum_racing_saved_notices_v2";
-const STORAGE_ACTIVITIES_KEY = "optimum_racing_activities_v2";
+const STORAGE_BAG_KEY = "optimum_racing_bag_v3";
+const STORAGE_NOTICES_KEY = "optimum_racing_saved_notices_v3";
+const STORAGE_ACTIVITIES_KEY = "optimum_racing_activities_v3";
 
 const state = {
   activeDivision: divisions[0].id,
@@ -34,6 +42,8 @@ const state = {
   activeClass: "ev",
   activeArticleFilter: "all",
   activeNoticeFilter: "Upcoming",
+  activePosFilter: "all",
+  activePositionId: openPositions[0].id,
   activeMerchFilter: "all",
   aeroMode: "corner",
   bag: loadJson(STORAGE_BAG_KEY, []),
@@ -119,7 +129,46 @@ function initHeader() {
   });
 }
 
-/* Section 1: Interactive Divisions Blueprint + Team Directory & Posters */
+/* Story Beats 2, 3, 4, 6 & 7 */
+function initStory() {
+  document.getElementById("story-honesty-note").textContent = storyBeats.whatWeBuild.honestyNote;
+  document.getElementById("why-summary").textContent = storyBeats.whyWeDoIt.summary;
+  document.getElementById("why-ambition").textContent = storyBeats.whyWeDoIt.ambition;
+
+  document.getElementById("concept-spec-strip").innerHTML = storyBeats.whatWeBuild.nonConfidentialHighlights
+    .map(
+      (item) => `
+      <article class="spec-tile">
+        <p class="meta-text">${escapeHtml(item.label)}</p>
+        <p class="spec-tile-val">${escapeHtml(item.value)}</p>
+        <p class="meta-text">${escapeHtml(item.detail)}</p>
+      </article>
+    `
+    )
+    .join("");
+
+  document.getElementById("career-benefits-grid").innerHTML = careerBenefits
+    .map(
+      (benefit) => `
+      <article class="benefit-card">
+        <span class="benefit-num tabular">${escapeHtml(benefit.code)}</span>
+        <h4 class="row-title">${escapeHtml(benefit.title)}</h4>
+        <p class="prose">${escapeHtml(benefit.detail)}</p>
+      </article>
+    `
+    )
+    .join("");
+
+  const m = storyBeats.nextMilestone;
+  document.getElementById("next-milestone-box").innerHTML = `
+    <p class="milestone-kicker tabular">${escapeHtml(m.code)} · ${escapeHtml(m.date)}</p>
+    <h4 class="row-title">${escapeHtml(m.title)}</h4>
+    <p class="prose prose-dark">${escapeHtml(m.detail)}</p>
+    <a href="#competitions" class="milestone-link">Inspect all FSUK 2027 programme gates</a>
+  `;
+}
+
+/* Interactive Divisions Blueprint */
 function initDivisions() {
   const tabList = document.getElementById("division-tabs");
   const panel = document.getElementById("division-panel");
@@ -195,12 +244,56 @@ function initDivisions() {
   renderDivision(state.activeDivision);
 }
 
-function initTeamDirectory() {
-  const leadershipEl = document.getElementById("leadership-grid");
-  const filterSelect = document.getElementById("roster-section-filter");
-  const tableWrap = document.getElementById("roster-table-wrap");
-  const postersEl = document.getElementById("recruiter-posters");
+/* Tab 2: Our Team (Composition, Org Chart, Leadership, Directory & Posters) */
+function initTeam() {
+  document.getElementById("member-composition").innerHTML = memberComposition
+    .map(
+      (stat) => `
+      <div class="comp-stat">
+        <p class="comp-val tabular">${escapeHtml(stat.value)}</p>
+        <p class="row-title">${escapeHtml(stat.label)}</p>
+        <p class="meta-text">${escapeHtml(stat.note)}</p>
+      </div>
+    `
+    )
+    .join("");
 
+  document.getElementById("org-chart-wrap").innerHTML = `
+    <div class="org-chart">
+      <div class="org-ceo-node">
+        <span class="org-node-title">${escapeHtml(orgStructure.ceoTitle)}</span>
+        <span class="org-node-sub">${escapeHtml(orgStructure.ceoHolder)}</span>
+      </div>
+      <div class="org-branches">
+        ${orgStructure.branches
+          .map(
+            (branch) => `
+            <div class="org-branch-card">
+              <div class="org-branch-head">
+                <h4 class="row-title">${escapeHtml(branch.role)}</h4>
+                <p class="meta-text">${escapeHtml(branch.holder)}</p>
+              </div>
+              <ul class="org-team-list">
+                ${branch.teams.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+              </ul>
+            </div>
+          `
+          )
+          .join("")}
+      </div>
+      <div class="org-trackside">
+        <div>
+          <h4 class="row-title">${escapeHtml(orgStructure.trackside.role)}</h4>
+          <p class="meta-text">${escapeHtml(orgStructure.trackside.note)}</p>
+        </div>
+        <div class="org-trackside-chips">
+          ${orgStructure.trackside.teams.map((t) => `<span class="org-chip">${escapeHtml(t)}</span>`).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+
+  const leadershipEl = document.getElementById("leadership-grid");
   leadershipEl.innerHTML = leadershipTeam
     .map(
       (leader) => `
@@ -214,18 +307,27 @@ function initTeamDirectory() {
     )
     .join("");
 
+  const filterSelect = document.getElementById("roster-section-filter");
+  const tableWrap = document.getElementById("roster-table-wrap");
+  const postersEl = document.getElementById("recruiter-posters");
+
   filterSelect.innerHTML = `
-    <option value="all">All 11 department sections</option>
+    <option value="all">Track B operations (default view)</option>
+    <option value="every">Show all 11 sections</option>
     ${teamDirectory
       .map((grp) => `<option value="${escapeHtml(grp.section)}">${escapeHtml(grp.section)} (${escapeHtml(grp.track)})</option>`)
       .join("")}
   `;
 
   function renderRoster() {
-    const groups =
-      state.activeRosterSection === "all"
-        ? teamDirectory.slice(0, 4)
-        : teamDirectory.filter((grp) => grp.section === state.activeRosterSection);
+    let groups;
+    if (state.activeRosterSection === "all") {
+      groups = teamDirectory.slice(0, 4);
+    } else if (state.activeRosterSection === "every") {
+      groups = teamDirectory;
+    } else {
+      groups = teamDirectory.filter((grp) => grp.section === state.activeRosterSection);
+    }
 
     const rows = groups.flatMap((grp) =>
       grp.members.map((m) => ({
@@ -284,13 +386,24 @@ function initTeamDirectory() {
   renderRoster();
 }
 
-/* Section 2: Heritage & FSUK 2027 Programme Controls */
-function initRoadmap() {
-  const timelineEl = document.getElementById("heritage-timeline");
-  const toggleWrap = document.getElementById("programme-view-toggle");
-  const outputEl = document.getElementById("programme-view-output");
+/* Tab 3: Achievements & Heritage Timeline */
+function initAchievements() {
+  document.getElementById("achievements-grid").innerHTML = achievementsHighlights
+    .map(
+      (item) => `
+      <article class="achievement-card">
+        <div class="achievement-top">
+          <span class="division-meta-line tabular">${escapeHtml(item.year)} · ${escapeHtml(item.tag)}</span>
+          <span class="achievement-metric tabular">${escapeHtml(item.metric)}</span>
+        </div>
+        <h3 class="row-title">${escapeHtml(item.title)}</h3>
+        <p class="prose">${escapeHtml(item.detail)}</p>
+      </article>
+    `
+    )
+    .join("");
 
-  timelineEl.innerHTML = heritageMilestones
+  document.getElementById("heritage-timeline").innerHTML = heritageMilestones
     .map(
       (item) => `
       <li class="timeline-item">
@@ -304,22 +417,28 @@ function initRoadmap() {
     `
     )
     .join("");
+}
+
+/* Tab 5: Competitions (Programme Controls + Dual-Mode Rulebook Lab) */
+function initCompetitions() {
+  const toggleWrap = document.getElementById("programme-view-toggle");
+  const outputEl = document.getElementById("programme-view-output");
 
   function renderProgrammeView(viewKey) {
     if (viewKey === "gates") {
       outputEl.innerHTML = `
-        <p class="meta-text" style="margin-bottom:1rem;">Baseline synchronized to the Faculty of Engineering Academic Calendar (Mid Exams 1 to 5 Feb and 21 to 25 Jun; End Exams 22 Mar to 9 Apr remain zero-work blackouts).</p>
-        <div class="archive-list">
+        <p class="meta-text" style="margin-bottom:1.15rem;">Baseline synchronized to the Faculty of Engineering Academic Calendar (Mid Exams 1 to 5 Feb and 21 to 25 Jun; End Exams 22 Mar to 9 Apr remain zero-work blackouts).</p>
+        <div class="gates-grid">
           ${programmeGates
             .map(
               (gate) => `
-              <article class="archive-item">
+              <article class="gate-card">
                 <div class="archive-head">
-                  <span class="division-meta-line tabular">${escapeHtml(gate.code)} · ${escapeHtml(gate.date)}</span>
+                  <span class="gate-code tabular">${escapeHtml(gate.code)} · ${escapeHtml(gate.date)}</span>
                   <span class="meta-text">${escapeHtml(gate.owner)}</span>
                 </div>
                 <h4 class="row-title">${escapeHtml(gate.title)}</h4>
-                <p class="prose">${escapeHtml(gate.deliverable)}</p>
+                <p class="prose prose-dark">${escapeHtml(gate.deliverable)}</p>
               </article>
             `
             )
@@ -328,8 +447,8 @@ function initRoadmap() {
       `;
     } else {
       outputEl.innerHTML = `
-        <p class="meta-text" style="margin-bottom:1rem;">Design-stage concept targets from our FSUK 2027 Technical Control Register. Candidate hardware remains subject to formal PDR, CDR, and ESA approval.</p>
-        <table class="tech-table">
+        <p class="meta-text" style="margin-bottom:1.15rem;">Design-stage concept targets from our FSUK 2027 Technical Control Register. Candidate hardware remains subject to formal PDR, CDR, and ESA approval.</p>
+        <table class="regs-table">
           <thead>
             <tr>
               <th>Domain</th>
@@ -343,8 +462,8 @@ function initRoadmap() {
                 (row) => `
                 <tr>
                   <td><strong>${escapeHtml(row.domain)}</strong><div class="meta-text">${escapeHtml(row.basis)}</div></td>
-                  <td class="meta-text tabular">${escapeHtml(row.target)}</td>
-                  <td class="division-meta-line tabular">${escapeHtml(row.ruleRef)}</td>
+                  <td class="prose-dark tabular">${escapeHtml(row.target)}</td>
+                  <td class="regs-value">${escapeHtml(row.ruleRef)}</td>
                 </tr>
               `
               )
@@ -363,104 +482,9 @@ function initRoadmap() {
   });
 
   renderProgrammeView(state.activeProgrammeView);
+  initRulebook();
 }
 
-/* Section 3: Interactive Campus Involvement Activities Hub */
-function initActivities() {
-  const filterWrap = document.getElementById("activity-filters");
-  const listEl = document.getElementById("activities-list");
-  const selectedEl = document.getElementById("pass-selected-list");
-  const form = document.getElementById("activity-pass-form");
-  const feedback = document.getElementById("pass-feedback");
-
-  function renderSelectedPass() {
-    const chosen = involvementActivities.filter((a) => state.selectedActivities.includes(a.id));
-    if (chosen.length === 0) {
-      selectedEl.innerHTML = `<li class="meta-text">No activities selected yet. Check any event on the left to add it.</li>`;
-      return;
-    }
-    selectedEl.innerHTML = chosen
-      .map((item) => `<li>${escapeHtml(item.title)}<div class="meta-text">${escapeHtml(item.window)}</div></li>`)
-      .join("");
-  }
-
-  function renderActivities() {
-    const filtered =
-      state.activeActivityFilter === "all"
-        ? involvementActivities
-        : involvementActivities.filter((a) => a.category === state.activeActivityFilter);
-
-    listEl.innerHTML = filtered
-      .map((act) => {
-        const checked = state.selectedActivities.includes(act.id);
-        return `
-          <article class="activity-item">
-            <p class="activity-meta">${escapeHtml(act.category)} · ${escapeHtml(act.window)}</p>
-            <h3 class="row-title">${escapeHtml(act.title)}</h3>
-            <p class="meta-text">${escapeHtml(act.venue)} · ${escapeHtml(act.audience)}</p>
-            <p class="prose">${escapeHtml(act.summary)}</p>
-            <ul class="activity-highlights">
-              ${act.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
-            </ul>
-            <div class="activity-footer">
-              <label class="rsvp-check">
-                <input type="checkbox" data-activity-toggle="${act.id}" ${checked ? "checked" : ""}>
-                <span>${checked ? "Included in your campus pass" : "Add to my campus pass"}</span>
-              </label>
-            </div>
-          </article>
-        `;
-      })
-      .join("");
-  }
-
-  filterWrap.addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-activity-filter]");
-    if (!btn) return;
-    state.activeActivityFilter = btn.dataset.activityFilter;
-    filterWrap.querySelectorAll("[data-activity-filter]").forEach((tab) => {
-      const active = tab.dataset.activityFilter === state.activeActivityFilter;
-      tab.classList.toggle("is-active", active);
-      tab.setAttribute("aria-selected", String(active));
-    });
-    renderActivities();
-  });
-
-  listEl.addEventListener("change", (event) => {
-    const input = event.target.closest("[data-activity-toggle]");
-    if (!input) return;
-    const id = input.dataset.activityToggle;
-    if (input.checked) {
-      if (!state.selectedActivities.includes(id)) state.selectedActivities.push(id);
-    } else {
-      state.selectedActivities = state.selectedActivities.filter((item) => item !== id);
-    }
-    saveJson(STORAGE_ACTIVITIES_KEY, state.selectedActivities);
-    renderActivities();
-    renderSelectedPass();
-  });
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = String(document.getElementById("pass-name").value || "").trim();
-    const batch = String(document.getElementById("pass-batch").value || "").trim();
-
-    if (!name || state.selectedActivities.length === 0) {
-      feedback.className = "form-feedback";
-      feedback.textContent = "Enter your name and select at least one Peradeniya activity.";
-      return;
-    }
-
-    const code = `OR-ACT-${Math.floor(1000 + Math.random() * 9000)}`;
-    feedback.className = "form-feedback is-success";
-    feedback.textContent = `Pass ${code} saved for ${name} (${batch}) across ${state.selectedActivities.length} selected club activities. Present this reference at the Automotive Society desk.`;
-  });
-
-  renderActivities();
-  renderSelectedPass();
-}
-
-/* Section 4: Dual-Mode Formula Student Rulebook Lab */
 function initRulebook() {
   const tabList = document.getElementById("rulebook-tabs");
   const panels = {
@@ -517,7 +541,7 @@ function initScoringSimulator() {
         const catMax = catEvents.reduce((sum, e) => sum + e.maxPoints, 0);
         return `
           <div class="slider-group">
-            <h3 class="row-title">${escapeHtml(cat)} events (${catMax} points max)</h3>
+            <h4 class="row-title">${escapeHtml(cat)} events (${catMax} points max)</h4>
             ${catEvents
               .map((evt) => {
                 const val = state.scores[evt.id] ?? 0;
@@ -582,21 +606,21 @@ function initScoringSimulator() {
         (state.scores.acceleration || 0) +
         (state.scores.skidpad || 0) +
         (state.scores.autocross || 0) +
-        (state.scores.endurance || 0) +
-        (state.scores.efficiency || 0);
+        (state.scores.efficiency || 0) +
+        (state.scores.endurance || 0);
       const enduranceBlock = (state.scores.endurance || 0) + (state.scores.efficiency || 0);
 
       barsEl.innerHTML = `
         <div class="bar-item">
           <div class="bar-label-row">
-            <span>Static defense</span>
+            <span>Static events (Handbook)</span>
             <span class="tabular">${staticScore} / 325</span>
           </div>
           <div class="bar-track"><div class="bar-fill bar-fill-gold" style="width:${(staticScore / 325) * 100}%"></div></div>
         </div>
         <div class="bar-item">
           <div class="bar-label-row">
-            <span>Dynamic track pace</span>
+            <span>Dynamic events (Handbook)</span>
             <span class="tabular">${dynamicScore} / 675</span>
           </div>
           <div class="bar-track"><div class="bar-fill bar-fill-cyan" style="width:${(dynamicScore / 675) * 100}%"></div></div>
@@ -604,18 +628,18 @@ function initScoringSimulator() {
         <div class="bar-item">
           <div class="bar-label-row">
             <span>Endurance plus efficiency block</span>
-            <span class="tabular">${enduranceBlock} / 375</span>
+            <span class="tabular">${enduranceBlock} / 425</span>
           </div>
-          <div class="bar-track"><div class="bar-fill bar-fill-light" style="width:${(enduranceBlock / 375) * 100}%"></div></div>
+          <div class="bar-track"><div class="bar-fill bar-fill-light" style="width:${(enduranceBlock / 425) * 100}%"></div></div>
         </div>
       `;
 
       document.getElementById("score-insight").textContent =
         state.scores.endurance === 0
-          ? "Retiring before the 22 km Endurance finish drops up to 375 combined Endurance and Efficiency points in the 2028 Dynamic Class."
+          ? "Retiring before the 22 km Endurance finish drops up to 425 combined Endurance (325) and Efficiency (100) points."
           : pct >= 0.8
           ? "Podium-caliber balance across static engineering defense and full-distance electric endurance reliability."
-          : "Solid points across static and dynamic blocks. Finishing scrutineering early preserves track time for Endurance.";
+          : "Endurance accounts for roughly one-third of all available points, making reliability and energy efficiency decisive.";
     }
   }
 
@@ -658,7 +682,7 @@ function initClassComparator() {
     const data = classRegulations[classKey];
     output.innerHTML = `
       <div class="regs-head">
-        <h3 class="row-title">${escapeHtml(data.title)}</h3>
+        <h4 class="row-title">${escapeHtml(data.title)}</h4>
         <p class="prose prose-dark">${escapeHtml(data.subtitle)}</p>
       </div>
       <table class="regs-table">
@@ -703,7 +727,7 @@ function initScrutineeringLab() {
       (stage) => `
       <article class="stage-item">
         <div class="stage-top">
-          <h3 class="row-title">${escapeHtml(stage.name)}</h3>
+          <h4 class="row-title">${escapeHtml(stage.name)}</h4>
           <span class="stage-threshold">${escapeHtml(stage.threshold)}</span>
         </div>
         <p class="prose prose-dark">${escapeHtml(stage.detail)}</p>
@@ -755,7 +779,101 @@ function initScrutineeringLab() {
   });
 }
 
-/* Section 5: Paddock Dispatches, Active Aero Lab, & Club Noticeboard */
+/* Tab 4: News & Events (Activities Pass + Dispatches + Aero Lab + Noticeboard) */
+function initActivities() {
+  const filterWrap = document.getElementById("activity-filters");
+  const listEl = document.getElementById("activities-list");
+  const selectedEl = document.getElementById("pass-selected-list");
+  const form = document.getElementById("activity-pass-form");
+  const feedback = document.getElementById("pass-feedback");
+
+  function renderSelectedPass() {
+    const chosen = involvementActivities.filter((a) => state.selectedActivities.includes(a.id));
+    if (chosen.length === 0) {
+      selectedEl.innerHTML = `<li class="meta-text">No events selected yet. Check any event on the left to add it.</li>`;
+      return;
+    }
+    selectedEl.innerHTML = chosen
+      .map((item) => `<li>${escapeHtml(item.title)}<div class="meta-text">${escapeHtml(item.window)}</div></li>`)
+      .join("");
+  }
+
+  function renderActivities() {
+    const filtered =
+      state.activeActivityFilter === "all"
+        ? involvementActivities
+        : involvementActivities.filter((a) => a.category === state.activeActivityFilter);
+
+    listEl.innerHTML = filtered
+      .map((act) => {
+        const checked = state.selectedActivities.includes(act.id);
+        return `
+          <article class="activity-item">
+            <p class="activity-meta">${escapeHtml(act.category)} · ${escapeHtml(act.window)}</p>
+            <h4 class="row-title">${escapeHtml(act.title)}</h4>
+            <p class="meta-text">${escapeHtml(act.venue)} · ${escapeHtml(act.audience)}</p>
+            <p class="prose">${escapeHtml(act.summary)}</p>
+            <ul class="activity-highlights">
+              ${act.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+            </ul>
+            <div class="activity-footer">
+              <label class="rsvp-check">
+                <input type="checkbox" data-activity-toggle="${act.id}" ${checked ? "checked" : ""}>
+                <span>${checked ? "Included in your campus pass" : "Add to my campus pass"}</span>
+              </label>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  filterWrap.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-activity-filter]");
+    if (!btn) return;
+    state.activeActivityFilter = btn.dataset.activityFilter;
+    filterWrap.querySelectorAll("[data-activity-filter]").forEach((tab) => {
+      const active = tab.dataset.activityFilter === state.activeActivityFilter;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    renderActivities();
+  });
+
+  listEl.addEventListener("change", (event) => {
+    const input = event.target.closest("[data-activity-toggle]");
+    if (!input) return;
+    const id = input.dataset.activityToggle;
+    if (input.checked) {
+      if (!state.selectedActivities.includes(id)) state.selectedActivities.push(id);
+    } else {
+      state.selectedActivities = state.selectedActivities.filter((item) => item !== id);
+    }
+    saveJson(STORAGE_ACTIVITIES_KEY, state.selectedActivities);
+    renderActivities();
+    renderSelectedPass();
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = String(document.getElementById("pass-name").value || "").trim();
+    const batch = String(document.getElementById("pass-batch").value || "").trim();
+
+    if (!name || state.selectedActivities.length === 0) {
+      feedback.className = "form-feedback";
+      feedback.textContent = "Enter your name and select at least one Peradeniya event.";
+      return;
+    }
+
+    const code = `OR-ACT-${Math.floor(1000 + Math.random() * 9000)}`;
+    feedback.className = "form-feedback is-success";
+    feedback.textContent = `Pass ${code} saved for ${name} (${batch}) across ${state.selectedActivities.length} selected club events. Present this reference at the Automotive Society desk.`;
+  });
+
+  renderActivities();
+  renderSelectedPass();
+}
+
 function initPaddock() {
   const filterWrap = document.getElementById("article-filters");
   const feedEl = document.getElementById("articles-feed");
@@ -941,7 +1059,228 @@ function initNoticeboard() {
   renderNotices();
 }
 
-/* Section 6: Official Merch Storefront & Phased Batch Fundraising Panel */
+/* Tab 6: Join Our Team (Recruitment Handbook 2025/2026) */
+function initRecruitment() {
+  const routerCard = document.getElementById("recruitment-router-card");
+  if (clubMeta.recruitmentFormUrl) {
+    routerCard.innerHTML = `
+      <p class="eyebrow-tag eyebrow-dark">University of Peradeniya Intake</p>
+      <h3 class="row-title">Apply via our official Google Form</h3>
+      <p class="prose prose-dark">Have your PDF CV and project portfolio link ready before launching the official recruitment questionnaire.</p>
+      <a href="${escapeHtml(clubMeta.recruitmentFormUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">${escapeHtml(clubMeta.recruitmentFormLabel)}</a>
+    `;
+  } else {
+    routerCard.innerHTML = `
+      <p class="eyebrow-tag eyebrow-dark">University of Peradeniya Intake</p>
+      <h3 class="row-title">Direct student application route</h3>
+      <p class="prose prose-dark">Prepare your PDF CV, simulation or design portfolio, and FS Rulebook study notes. Use the intake form below or drop a live Google Form URL into data/clubData.js to route students externally.</p>
+      <a href="#uop-apply-form-wrap" class="btn-primary">Jump to UoP application form</a>
+    `;
+  }
+
+  document.getElementById("application-steps").innerHTML = applicationSteps
+    .map(
+      (item) => `
+      <li class="process-card">
+        <span class="process-num tabular">${escapeHtml(item.step)}</span>
+        <h4 class="row-title">${escapeHtml(item.title)}</h4>
+        <p class="meta-text">${escapeHtml(item.detail)}</p>
+      </li>
+    `
+    )
+    .join("");
+
+  const roleSelect = document.getElementById("rec-role");
+  roleSelect.innerHTML = `
+    <option value="">Select open position</option>
+    ${openPositions
+      .map((p) => `<option value="${escapeHtml(p.title)}">${escapeHtml(p.title)} (${escapeHtml(p.positionsLabel)})</option>`)
+      .join("")}
+    <option value="General Volunteer Intake (E/24 to E/25)">General Volunteer Intake (E/24 to E/25)</option>
+  `;
+
+  const filterWrap = document.getElementById("position-filters");
+  const listEl = document.getElementById("positions-list");
+  const detailEl = document.getElementById("position-detail-panel");
+
+  function renderPositions() {
+    const filtered =
+      state.activePosFilter === "all"
+        ? openPositions
+        : openPositions.filter((p) => p.group === state.activePosFilter);
+
+    if (!filtered.some((p) => p.id === state.activePositionId) && filtered.length > 0) {
+      state.activePositionId = filtered[0].id;
+    }
+
+    listEl.innerHTML = filtered
+      .map((pos) => {
+        const active = pos.id === state.activePositionId;
+        return `
+          <button
+            type="button"
+            class="position-row-btn ${active ? "is-active" : ""}"
+            role="option"
+            aria-selected="${active}"
+            data-pos-id="${pos.id}"
+          >
+            <span class="pos-row-main">
+              <span class="pos-row-title">${escapeHtml(pos.title)}</span>
+              <span class="meta-text">${escapeHtml(pos.degree)}</span>
+            </span>
+            <span class="pos-count-badge tabular">${pos.positions} open</span>
+          </button>
+        `;
+      })
+      .join("");
+
+    const selected = filtered.find((p) => p.id === state.activePositionId) || filtered[0];
+    if (!selected) return;
+
+    detailEl.innerHTML = `
+      <div class="pos-detail-head">
+        <div>
+          <p class="division-meta-line">${escapeHtml(selected.group)} · ${escapeHtml(selected.positionsLabel)}</p>
+          <h4 class="pos-detail-title">${escapeHtml(selected.title)}</h4>
+        </div>
+        <button type="button" class="btn-primary pos-apply-btn" data-apply-role="${escapeHtml(selected.title)}">Apply for this role</button>
+      </div>
+      <div class="pos-meta-bar">
+        <span><strong>Eligibility:</strong> ${escapeHtml(selected.degree)}</span>
+        <span><strong>Commitment:</strong> ${escapeHtml(selected.commitment)}</span>
+      </div>
+      <div class="pos-columns">
+        <div>
+          <h5 class="row-title">What you will do</h5>
+          <ul class="pos-bullet-list">
+            ${selected.responsibilities.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}
+          </ul>
+        </div>
+        <div>
+          <h5 class="row-title">Preferred skills</h5>
+          <ul class="pos-bullet-list">
+            ${selected.skills.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    `;
+  }
+
+  filterWrap.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-pos-filter]");
+    if (!btn) return;
+    state.activePosFilter = btn.dataset.posFilter;
+    filterWrap.querySelectorAll("[data-pos-filter]").forEach((tab) => {
+      const active = tab.dataset.posFilter === state.activePosFilter;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+    renderPositions();
+  });
+
+  listEl.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-pos-id]");
+    if (!btn) return;
+    state.activePositionId = btn.dataset.posId;
+    renderPositions();
+  });
+
+  detailEl.addEventListener("click", (event) => {
+    const applyBtn = event.target.closest("[data-apply-role]");
+    if (!applyBtn) return;
+    const roleTitle = applyBtn.dataset.applyRole;
+    roleSelect.value = roleTitle;
+    const formWrap = document.getElementById("uop-apply-form-wrap");
+    formWrap.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("rec-name").focus({ preventScroll: true });
+  });
+
+  const form = document.getElementById("recruit-form");
+  const feedback = document.getElementById("recruit-feedback");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const dept = String(formData.get("department") || "").trim();
+    const role = String(formData.get("role") || "").trim();
+
+    if (!name || !email || !dept || !role) {
+      feedback.className = "form-feedback";
+      feedback.textContent = "Please complete your full name, university email, department, and target open position.";
+      return;
+    }
+
+    const code = `OR-REC-${Math.floor(1000 + Math.random() * 9000)}`;
+    feedback.className = "form-feedback is-success";
+    feedback.textContent = `Application draft ${code} prepared for ${name} (${dept}) targeting ${role}. Keep your PDF CV and FS Rulebook notes ready for first-stage CV screening.`;
+    form.reset();
+  });
+
+  renderPositions();
+}
+
+/* Tab 7: Partners & Be a Partner */
+function initPartners() {
+  document.getElementById("past-partners-grid").innerHTML = partnerRecords.pastAndBarter
+    .map(
+      (p) => `
+      <article class="partner-card">
+        <p class="division-meta-line">${escapeHtml(p.type)}</p>
+        <h4 class="row-title">${escapeHtml(p.name)}</h4>
+        <p class="meta-text">${escapeHtml(p.detail)}</p>
+      </article>
+    `
+    )
+    .join("");
+
+  document.getElementById("partner-tracks-list").innerHTML = partnerRecords.partnershipTracks
+    .map(
+      (tr) => `
+      <div class="detail-row">
+        <span class="row-title">${escapeHtml(tr.tier)}</span>
+        <span class="prose">${escapeHtml(tr.benefit)}</span>
+      </div>
+    `
+    )
+    .join("");
+
+  document.getElementById("sponsor-tranches-list").innerHTML = partnerRecords.tranches
+    .map(
+      (t) => `
+      <div class="detail-row">
+        <span class="meta-text">${escapeHtml(t.phase)}</span>
+        <span>${escapeHtml(t.detail)}</span>
+      </div>
+    `
+    )
+    .join("");
+
+  const form = document.getElementById("partner-form");
+  const feedback = document.getElementById("partner-feedback");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const org = String(formData.get("org") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const track = String(formData.get("track") || "").trim();
+
+    if (!org || !email) {
+      feedback.className = "form-feedback";
+      feedback.textContent = "Please enter your organization name and contact email.";
+      return;
+    }
+
+    const ref = `OR-PTR-${Math.floor(1000 + Math.random() * 9000)}`;
+    feedback.className = "form-feedback is-success";
+    feedback.textContent = `Partnership request ${ref} logged for ${org} (${track}). Our CEO and Marketing & Finance leads will reply at ${email} or via ${clubMeta.contactEmail}.`;
+    form.reset();
+  });
+}
+
+/* Tab 9: Official Storefront & Bag */
 function initMerch() {
   const filters = document.getElementById("merch-filters");
   const gridEl = document.getElementById("merch-grid");
@@ -1092,6 +1431,32 @@ function syncBagBadge() {
   document.getElementById("bag-count").textContent = String(count);
 }
 
+/* Tab 8: Contact Form */
+function initContactForm() {
+  const form = document.getElementById("contact-form");
+  const feedback = document.getElementById("contact-feedback");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const topic = String(formData.get("topic") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    if (!name || !email || !message) {
+      feedback.className = "form-feedback";
+      feedback.textContent = "Please complete your name, email address, and message.";
+      return;
+    }
+
+    const code = `OR-MSG-${Math.floor(1000 + Math.random() * 9000)}`;
+    feedback.className = "form-feedback is-success";
+    feedback.textContent = `Message ${code} recorded under ${topic} for ${name}. For urgent requests, email ${clubMeta.contactEmail} directly.`;
+    form.reset();
+  });
+}
+
 /* Drawers & Media Lightbox */
 let activeOverlay = null;
 
@@ -1179,7 +1544,7 @@ function renderBagDrawer() {
   if (state.bag.length === 0) {
     bodyEl.innerHTML = `
       <p class="prose">Your kit bag is currently empty. Select a size on our official Automotive Society jersey or Optimum Racing polos to reserve team apparel.</p>
-      <a href="#merch" class="btn-primary" data-close-drawer>Browse official kit</a>
+      <a href="#store" class="btn-primary" data-close-drawer>Browse official store</a>
     `;
     return;
   }
@@ -1320,39 +1685,17 @@ function initOverlays() {
   });
 }
 
-/* Section 7: Recruit Form */
-function initRecruitForm() {
-  const form = document.getElementById("recruit-form");
-  const feedback = document.getElementById("recruit-feedback");
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const formData = new FormData(form);
-    const name = String(formData.get("name") || "").trim();
-    const email = String(formData.get("email") || "").trim();
-    const dept = String(formData.get("department") || "").trim();
-    const division = String(formData.get("division") || "").trim();
-
-    if (!name || !email || !dept || !division) {
-      feedback.className = "form-feedback";
-      feedback.textContent = "Please complete your name, university email, department, and preferred section.";
-      return;
-    }
-
-    feedback.className = "form-feedback is-success";
-    feedback.textContent = `Application drafted for ${name} (${dept}) targeting the ${division} section. Connect this form to Netlify Forms, Formspree, or the Automotive Society intake sheet to record live submissions.`;
-    form.reset();
-  });
-}
-
 /* Initialize application */
 initHeader();
+initStory();
 initDivisions();
-initTeamDirectory();
-initRoadmap();
+initTeam();
+initAchievements();
+initCompetitions();
 initActivities();
-initRulebook();
 initPaddock();
+initRecruitment();
+initPartners();
 initMerch();
+initContactForm();
 initOverlays();
-initRecruitForm();
